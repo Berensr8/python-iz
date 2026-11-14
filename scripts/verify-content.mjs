@@ -159,6 +159,10 @@ for (const module of modules) {
   for (const section of module.sections) {
     await verifyCode(`M${module.id} ders ${section.id}`, section.code, section.expectedOutput);
     await verifyCode(`M${module.id} gerçek kod ${section.id}`, section.realCode, section.realOutput);
+    for (const note of section.teacherNotes ?? []) {
+      if (!note.title || !note.source || !note.text) failures.push(`M${module.id} ${section.id}: hocanın notunda başlık/kaynak/açıklama eksik.`);
+      await verifyCode(`M${module.id} hocanın notu ${section.id} (${note.title})`, note.code, note.expectedOutput, undefined, note.stdin ?? "");
+    }
   }
   for (const question of module.questions) {
     if (question.type === "output") await verifyCode(question.id, question.code, question.expectedOutput);

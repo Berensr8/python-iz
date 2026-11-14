@@ -14,6 +14,8 @@ const questionSchema = z.object({
   lines: z.array(shortText).max(100).optional(), expectedOutput: shortText.optional(), expectedError: shortText.optional(),
   solutionCode: shortText.optional(), exampleInput: shortText.optional(),
   tests: z.array(z.object({ label: shortText, stdin: shortText, expectedOutput: shortText })).max(100).optional(),
+  // Questions from the teacher's in-class programs keep their "Hocanın sorusu" label after a reload.
+  teacher: z.string().max(100).optional(),
 });
 // Quiz and exam clocks are whole minutes between 25 and 60 (each exam names its own length in milestones.json).
 const validDuration = (milliseconds: number) => milliseconds >= 25 * 60000 && milliseconds <= 60 * 60000 && milliseconds % 60000 === 0;

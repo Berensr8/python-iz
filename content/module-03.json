@@ -3,7 +3,7 @@
   "slug": "akis-kontrolu",
   "title": "Akış kontrolü",
   "description": "Koşulların ve döngülerin hangi satırı kaç kez çalıştırdığını izle, kendi akışını kur.",
-  "contentVersion": 3,
+  "contentVersion": 4,
   "estimatedMinutes": 110,
   "practiceIds": [
     "m3-q01",
@@ -20,7 +20,14 @@
     "m3-q19",
     "m3-q23",
     "m3-q27",
-    "m3-q37"
+    "m3-q37",
+    "m3-q41",
+    "m3-q42",
+    "m3-q43",
+    "m3-q44",
+    "m3-q45",
+    "m3-q46",
+    "m3-q47"
   ],
   "sections": [
     {
@@ -63,7 +70,16 @@
           "url": "https://docs.python.org/3.12/tutorial/controlflow.html"
         }
       ],
-      "runtime": "browser"
+      "runtime": "browser",
+      "teacherNotes": [
+        {
+          "title": "elif zincirinde boşluk kalmasın",
+          "source": "ders4.py, ders8.py",
+          "text": "Hocanın yaş örneğinde dallar age == 18, 18 ile 65 arası ve 18'den küçük için yazılmış; 65 ve üstü hiçbir dala girmez ve program hiçbir şey yazmaz. Bir değişkene dallarda değer veriyorsan ya başta bir varsayılan ver (hocanın rüzgâr örneğindeki status = \"unset\" gibi) ya da sona else koy. Rüzgâr örneğinde sıralı elif'lerde alt sınırı tekrar yazmaya gerek yoktur: ilk dal 8'den küçükleri zaten elediği için ikinci dalda yalnızca wind <= 31 yeterlidir.",
+          "code": "age = 70\nstatus = \"belirsiz\"\nif age == 18:\n    status = \"adult\"\nelif age < 65 and age > 18:\n    status = \"old\"\nelif age < 18:\n    status = \"young\"\nprint(age, status)\n\nwind = 70\nif wind < 8:\n    status = \"Calm\"\nelif wind <= 31:\n    status = \"Breeze\"\nelif wind <= 63:\n    status = \"Gale\"\nelse:\n    status = \"Storm\"\nprint(wind, status)",
+          "expectedOutput": "70 belirsiz\n70 Storm"
+        }
+      ]
     },
     {
       "id": "match-case",
@@ -145,7 +161,17 @@
           "url": "https://docs.python.org/3.12/tutorial/controlflow.html"
         }
       ],
-      "runtime": "browser"
+      "runtime": "browser",
+      "teacherNotes": [
+        {
+          "title": "while True ve break: 'q' girilene kadar oku",
+          "source": "ders8.py",
+          "text": "Hocan kaç değer girileceğini bilmediği için sonsuz bir döngü (while True) kurdu ve kullanıcı q yazınca break ile çıktı. Bu kalıba 'nöbetçi değer' denir. Önemli olan, break denetiminin değer işlenmeden önce yapılmasıdır; yoksa q da sayılır. Hocanın programı girişte bir mesaj gösteriyordu (input(\"Bir değer gir (bitirmek için q): \")); burada girdiler alttaki kutudan okunduğu için mesaj kaldırıldı.",
+          "code": "adet = 0\ntoplam = 0\nwhile True:\n    veri = input()\n    if veri == \"q\":\n        break\n    adet += 1\n    toplam += int(veri)\nprint(\"adet:\", adet, \"toplam:\", toplam)",
+          "expectedOutput": "adet: 2 toplam: 12",
+          "stdin": "5\n7\nq"
+        }
+      ]
     },
     {
       "id": "for-range",
@@ -187,7 +213,16 @@
           "url": "https://docs.python.org/3.12/tutorial/controlflow.html"
         }
       ],
-      "runtime": "browser"
+      "runtime": "browser",
+      "teacherNotes": [
+        {
+          "title": "Bir metni harf harf dolaşmak",
+          "source": "python_strings_genel_uygulama.py",
+          "text": "for döngüsü yalnızca range ile değil, her dizi ile çalışır: for harf in kayit_kodu: metnin her karakterini sırayla verir. Hocan aynı uygulamada in ve not in'i if ile birleştirip duyurunun içeriğine göre mesaj yazdırdı.",
+          "code": "kayit_kodu = \"PY26\"\nfor harf in kayit_kodu:\n    print(harf)\nduyuru = \"Kayıt kodu PY26; katılım ücretsizdir\"\nif \"PY26\" in duyuru:\n    print(\"Kayıt kodu duyuruda mevcut\")\nif \"iptal\" not in duyuru:\n    print(\"Etkinlik planlandığı gibi devam ediyor.\")",
+          "expectedOutput": "P\nY\n2\n6\nKayıt kodu duyuruda mevcut\nEtkinlik planlandığı gibi devam ediyor."
+        }
+      ]
     },
     {
       "id": "break-continue-pass",
@@ -1447,6 +1482,220 @@
         "Ne döngü gövdesiyle (4) ne de dış blokla (0) aynı hizada."
       ],
       "explanation": "Son satırın girintisi hiçbir bloğa uymaz ve IndentationError oluşur. Döngüden sonra çalışacaksa sütun 0'a, döngü içindeyse 4 boşluğa hizala."
+    },
+    {
+      "id": "m3-q41",
+      "type": "output",
+      "topic": "elif-bosluk",
+      "sectionId": "if-elif-else",
+      "difficulty": 2,
+      "prompt": "Hocanın yaş zinciri age = 65 ile çalışıyor. Çıktı ne olur?",
+      "code": "age = 65\nif age == 18:\n    print(\"adult\")\nelif age < 65 and age > 18:\n    print(\"old\")\nelif age < 18:\n    print(\"young\")\nprint(\"son\")",
+      "expectedOutput": "son",
+      "options": [
+        "son",
+        "old / son",
+        "young / son",
+        "adult / son"
+      ],
+      "optionFeedback": {
+        "old / son": "age < 65, 65 için yanlıştır; 65 bu dala girmez.",
+        "young / son": "65, 18'den küçük değildir.",
+        "adult / son": "Yalnızca age tam 18 iken 'adult' yazılır."
+      },
+      "hints": [
+        "65 < 65 doğru mu?",
+        "Hiçbir dal tutmazsa ne olur?"
+      ],
+      "explanation": "65 hiçbir koşulu sağlamaz ve else de yok; zincirden hiçbir şey yazılmaz, yalnızca 'son' görünür.",
+      "answer": "son",
+      "teacher": "ders4.py"
+    },
+    {
+      "id": "m3-q42",
+      "type": "bug",
+      "topic": "elif-bosluk",
+      "sectionId": "if-elif-else",
+      "difficulty": 2,
+      "prompt": "70 yaşındaki biri için hiçbir sınıf yazılmıyor. Hata nerede?",
+      "code": "age = 70\nif age == 18:\n    print(\"adult\")\nelif age < 65 and age > 18:\n    print(\"old\")\nelif age < 18:\n    print(\"young\")",
+      "answer": "65 ve üstünü yakalayan dal yok; zincirin sonuna else (ya da elif age >= 65) eklenmeli",
+      "options": [
+        "age == 18 yerine age = 18 yazılmalı",
+        "65 ve üstünü yakalayan dal yok; zincirin sonuna else (ya da elif age >= 65) eklenmeli",
+        "elif yerine her koşul ayrı if olmalı",
+        "age < 65 and age > 18 Python'da yazılamaz"
+      ],
+      "optionFeedback": {
+        "elif yerine her koşul ayrı if olmalı": "Ayrı if'ler de 70'i yakalamaz; eksik olan bir dal.",
+        "age < 65 and age > 18 Python'da yazılamaz": "Geçerli bir koşul; 18 < age < 65 diye de yazılabilir.",
+        "age == 18 yerine age = 18 yazılmalı": "= atamadır; koşulda == kullanılır."
+      },
+      "hints": [
+        "70 hangi koşulu sağlıyor?",
+        "Hiçbir koşul tutmayınca çalışan dal hangisi?"
+      ],
+      "explanation": "Zincir 18, 18–65 arası ve 18'den küçük yaşları kapsıyor; 65 ve üstü için dal yok. Sona else eklemek her yaşın bir sonuç almasını sağlar.",
+      "teacher": "ders4.py"
+    },
+    {
+      "id": "m3-q43",
+      "type": "code",
+      "topic": "ruzgar",
+      "sectionId": "if-elif-else",
+      "difficulty": 2,
+      "prompt": "Hocanın rüzgâr sorusu: bir tam sayı oku; 8'den küçükse Calm, 8–31 Breeze, 32–63 Gale, 64 ve üstü Storm. Önce sınıfı, sonra 'Status=...' satırını yaz.",
+      "starterCode": "status = \"unset\"\nwind = int(input())\n# sınıfı bul, yazdır ve status'a ata\nprint(f\"Status={status}\")",
+      "answer": "status = \"unset\"\nwind = int(input())\nif wind < 8:\n    status = \"Calm\"\nelif wind <= 31:\n    status = \"Breeze\"\nelif wind <= 63:\n    status = \"Gale\"\nelse:\n    status = \"Storm\"\nprint(status)\nprint(f\"Status={status}\")",
+      "exampleInput": "20",
+      "expectedOutput": "Breeze\nStatus=Breeze",
+      "tests": [
+        {
+          "label": "Esinti",
+          "stdin": "20",
+          "expectedOutput": "Breeze\nStatus=Breeze"
+        },
+        {
+          "label": "Sakin",
+          "stdin": "5",
+          "expectedOutput": "Calm\nStatus=Calm"
+        },
+        {
+          "label": "Sınır 8",
+          "stdin": "8",
+          "expectedOutput": "Breeze\nStatus=Breeze"
+        },
+        {
+          "label": "Sınır 32",
+          "stdin": "32",
+          "expectedOutput": "Gale\nStatus=Gale"
+        },
+        {
+          "label": "Fırtına",
+          "stdin": "64",
+          "expectedOutput": "Storm\nStatus=Storm"
+        }
+      ],
+      "hints": [
+        "Küçükten büyüğe sırala: if wind < 8, elif wind <= 31, elif wind <= 63, else.",
+        "Sıralı elif'te alt sınırı tekrar yazmana gerek yok."
+      ],
+      "explanation": "Dallar sırayla denenir; bir dal tutunca diğerlerine bakılmaz. else, 64 ve üstünü yakalar ve status hiçbir zaman 'unset' kalmaz.",
+      "solutionCode": "status = \"unset\"\nwind = int(input())\nif wind < 8:\n    status = \"Calm\"\nelif wind <= 31:\n    status = \"Breeze\"\nelif wind <= 63:\n    status = \"Gale\"\nelse:\n    status = \"Storm\"\nprint(status)\nprint(f\"Status={status}\")",
+      "teacher": "ders8.py"
+    },
+    {
+      "id": "m3-q44",
+      "type": "output",
+      "topic": "while-true",
+      "sectionId": "while",
+      "difficulty": 2,
+      "prompt": "while True döngüsü break ile bitiyor. Çıktı ne olur?",
+      "code": "veriler = \"\"\nsayac = 0\nwhile True:\n    sayac += 1\n    if sayac == 4:\n        break\n    veriler += str(sayac)\nprint(veriler, sayac)",
+      "expectedOutput": "123 4",
+      "options": [
+        "1234 4",
+        "123 3",
+        "1234 5",
+        "123 4"
+      ],
+      "optionFeedback": {
+        "1234 4": "sayac 4 olunca break, ekleme satırından önce çalışır.",
+        "123 3": "sayac önce artırılır, sonra denetlenir; döngü sayac 4 iken biter.",
+        "1234 5": "Döngü sayac 4 olduğunda biter."
+      },
+      "hints": [
+        "break hangi satırdan önce?",
+        "sayac 4 olunca veriler'e eklenir mi?"
+      ],
+      "explanation": "sayac 1, 2, 3 iken eklenir; 4 olunca break ekleme satırına gelmeden döngüden çıkar.",
+      "answer": "123 4",
+      "teacher": "ders8.py"
+    },
+    {
+      "id": "m3-q45",
+      "type": "code",
+      "topic": "while-true",
+      "sectionId": "while",
+      "difficulty": 2,
+      "prompt": "Hocanın sorusu: kullanıcı 'q' yazana kadar değer oku. Sonra kaç değer girildiğini 'girilen: 3' ve son girilen değeri 'son değer: c' biçiminde yaz; hiç değer yoksa 'son değer: yok'. q'dan sonraki satırlar okunmamalı.",
+      "starterCode": "adet = 0\nson = \"yok\"\nwhile True:\n    veri = input()\n    adet += 1\n    son = veri\nprint(\"girilen:\", adet)\nprint(\"son değer:\", son)",
+      "answer": "adet = 0\nson = \"yok\"\nwhile True:\n    veri = input()\n    if veri == \"q\":\n        break\n    adet += 1\n    son = veri\nprint(\"girilen:\", adet)\nprint(\"son değer:\", son)",
+      "exampleInput": "a\nb\nc\nq",
+      "expectedOutput": "girilen: 3\nson değer: c",
+      "tests": [
+        {
+          "label": "Üç değer",
+          "stdin": "a\nb\nc\nq",
+          "expectedOutput": "girilen: 3\nson değer: c"
+        },
+        {
+          "label": "Hemen q",
+          "stdin": "q",
+          "expectedOutput": "girilen: 0\nson değer: yok"
+        },
+        {
+          "label": "q'dan sonrası",
+          "stdin": "x\nq\ny",
+          "expectedOutput": "girilen: 1\nson değer: x"
+        }
+      ],
+      "hints": [
+        "Döngüden çıkış koşulu nerede?",
+        "if veri == \"q\": break satırı, sayma ve atamadan önce gelmeli."
+      ],
+      "explanation": "while True kendi kendine bitmez; q gelince break ile çıkılır. Denetim sayma işleminden önce olmalı, yoksa q da değer sayılır.",
+      "solutionCode": "adet = 0\nson = \"yok\"\nwhile True:\n    veri = input()\n    if veri == \"q\":\n        break\n    adet += 1\n    son = veri\nprint(\"girilen:\", adet)\nprint(\"son değer:\", son)",
+      "teacher": "ders8.py"
+    },
+    {
+      "id": "m3-q46",
+      "type": "output",
+      "topic": "for-metin",
+      "sectionId": "for-range",
+      "difficulty": 1,
+      "prompt": "Bir metin for ile dolaşılıyor. Çıktı ne olur?",
+      "code": "for i in \"PY26\":\n    print(i)",
+      "expectedOutput": "P\nY\n2\n6",
+      "options": [
+        "0 / 1 / 2 / 3",
+        "P / Y / 2 / 6",
+        "PY26",
+        "P / Y / 26"
+      ],
+      "optionFeedback": {
+        "PY26": "Döngü metnin her karakterini ayrı ayrı verir; her print ayrı satıra yazar.",
+        "P / Y / 26": "Rakamlar da ayrı karakterlerdir.",
+        "0 / 1 / 2 / 3": "for i in metin indeksleri değil karakterleri verir."
+      },
+      "hints": [
+        "for bir metinde neyi tek tek verir?",
+        "Her print yeni satıra yazar."
+      ],
+      "explanation": "for i in \"PY26\" karakterleri sırayla verir: P, Y, 2, 6.",
+      "answer": "P / Y / 2 / 6",
+      "teacher": "python_strings_genel_uygulama.py"
+    },
+    {
+      "id": "m3-q47",
+      "type": "fill",
+      "topic": "not-in",
+      "sectionId": "if-elif-else",
+      "difficulty": 1,
+      "prompt": "Etiket yoksa uyarı veren koşulu tamamla (iki kelime).",
+      "code": "etiketler = \"python, veri, yazilim, robotik\"\nif \"robotik\" ___ etiketler:\n    print(\"Robotik etiketi yok\")\nelse:\n    print(\"Varmış\")",
+      "answer": "not in",
+      "expectedOutput": "Varmış",
+      "hints": [
+        "'içinde değilse' anlamına gelen işleç.",
+        "in'in önüne bir kelime gelir."
+      ],
+      "explanation": "not in, parça metinde geçmiyorsa True verir. 'robotik' etiketlerde geçtiği için else çalışır: Varmış.",
+      "acceptedAnswers": [
+        "not in"
+      ],
+      "solutionCode": "etiketler = \"python, veri, yazilim, robotik\"\nif \"robotik\" not in etiketler:\n    print(\"Robotik etiketi yok\")\nelse:\n    print(\"Varmış\")",
+      "teacher": "ders3.py"
     }
   ]
 }

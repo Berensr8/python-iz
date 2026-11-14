@@ -9,6 +9,8 @@ export type WritingTask = {
   hints: string[]; solution: string; tests: CodeTest[];
 };
 
+export type TeacherNote = { title: string; source: string; text: string; code: string; expectedOutput: string; stdin?: string };
+
 export type LessonSection = {
   id: string;
   title: string;
@@ -21,6 +23,8 @@ export type LessonSection = {
   runtimeNote?: string;
   /** Code that cannot run in the browser (threads, processes); verified with CPython by `npm run verify:local`. */
   localExample?: { code: string; output: string; note: string };
+  /** Extras from the student's own class (the teacher's in-class programs), shown as runnable cards. */
+  teacherNotes?: TeacherNote[];
   depth?: "temel" | "okuma";
   summary: string;
   explanation: string;
@@ -58,6 +62,8 @@ export type Question = {
   exampleInput?: string;
   hints: string[];
   explanation: string;
+  /** Set on questions built from the teacher's in-class programs: the file it comes from, e.g. "ders4.py". */
+  teacher?: string;
 };
 
 export type LearningModule = {

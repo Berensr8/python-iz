@@ -3,7 +3,7 @@
   "slug": "dosyalar",
   "title": "Dosyalar",
   "description": "Dosyaları doğru modda aç, with ile güvenle kapat, yolları pathlib ile kur; CSV ve JSON verisini doğru encoding ile oku ve yaz.",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "estimatedMinutes": 120,
   "practiceIds": [
     "m8-q01",
@@ -20,7 +20,10 @@
     "m8-q19",
     "m8-q23",
     "m8-q27",
-    "m8-q37"
+    "m8-q37",
+    "m8-q41",
+    "m8-q42",
+    "m8-q43"
   ],
   "sections": [
     {
@@ -64,7 +67,16 @@
         }
       ],
       "runtime": "browser",
-      "runtimeNote": "Tarayıcıda geçici sanal dosyalarla çalışır. Dosyalar her çalıştırma sonunda silinir; bilgisayarındaki dosyalara erişilmez."
+      "runtimeNote": "Tarayıcıda geçici sanal dosyalarla çalışır. Dosyalar her çalıştırma sonunda silinir; bilgisayarındaki dosyalara erişilmez.",
+      "teacherNotes": [
+        {
+          "title": "Uzantı içeriği belirlemez: output.accdb",
+          "source": "ders8.py",
+          "text": "Hocan kullanıcının girdiği değerleri output.accdb adlı dosyaya satır satır yazdı. .accdb Microsoft Access veritabanlarının uzantısıdır, ama dosyanın adı içeriğini değiştirmez: open ile \"w\" kipinde yazılan şey düz metindir ve Access onu açamaz. Düz metin için .txt (ya da virgülle ayrılmış veri için .csv) kullan. Ayrıca \"w\" kipi dosyayı her açılışta sıfırlar: program iki kez çalışırsa ilk çalışmanın verileri kaybolur, eklemek için \"a\" kipi gerekir.",
+          "code": "veriler = [\"elma\", \"armut\", \"kiraz\"]\nwith open(\"output.accdb\", \"w\", encoding=\"utf-8\") as dosya:\n    for veri in veriler:\n        dosya.write(f\"{veri}\\n\")\nwith open(\"output.accdb\", encoding=\"utf-8\") as dosya:\n    print(repr(dosya.read()))\nwith open(\"output.accdb\", \"w\", encoding=\"utf-8\") as dosya:\n    dosya.write(\"yeni\\n\")\nwith open(\"output.accdb\", encoding=\"utf-8\") as dosya:\n    print(dosya.read().strip())",
+          "expectedOutput": "'elma\\narmut\\nkiraz\\n'\nyeni"
+        }
+      ]
     },
     {
       "id": "with-lifecycle",
@@ -1444,6 +1456,97 @@
         "Traceback'te json.decoder.JSONDecodeError görünür."
       ],
       "explanation": "json.load JSON kurallarına uymayan metinde json.JSONDecodeError verir: Expecting property name enclosed in double quotes. Bu hata ValueError'ın alt sınıfıdır; except ValueError da yakalar."
+    },
+    {
+      "id": "m8-q41",
+      "type": "output",
+      "topic": "w-kipi",
+      "sectionId": "open-modes",
+      "difficulty": 2,
+      "prompt": "Aynı dosya iki kez \"w\" kipinde açılıyor. Çıktı ne olur?",
+      "code": "with open(\"output.accdb\", \"w\", encoding=\"utf-8\") as dosya:\n    dosya.write(\"a\\n\")\nwith open(\"output.accdb\", \"w\", encoding=\"utf-8\") as dosya:\n    dosya.write(\"b\\n\")\nwith open(\"output.accdb\", encoding=\"utf-8\") as dosya:\n    print(dosya.read().strip())",
+      "expectedOutput": "b",
+      "options": [
+        "b",
+        "a / b",
+        "a",
+        "Access dosyası olduğu için okunamaz"
+      ],
+      "optionFeedback": {
+        "a / b": "\"w\" her açılışta dosyayı sıfırlar; eklemek için \"a\" gerekir.",
+        "a": "İkinci açılış ilk yazılanı siler.",
+        "Access dosyası olduğu için okunamaz": "Uzantı içeriği belirlemez; dosya düz metindir."
+      },
+      "hints": [
+        "\"w\" kipi var olan dosyaya ne yapar?",
+        ".accdb uzantısı dosyanın içeriğini değiştirir mi?"
+      ],
+      "explanation": "\"w\" dosyayı her açılışta boşaltır; geriye yalnızca b kalır. Uzantı .accdb olsa da içerik düz metindir ve okunur.",
+      "answer": "b",
+      "teacher": "ders8.py"
+    },
+    {
+      "id": "m8-q42",
+      "type": "bug",
+      "topic": "uzanti",
+      "sectionId": "open-modes",
+      "difficulty": 2,
+      "prompt": "Program output.accdb dosyasını oluşturuyor ama Access ile açınca 'tanınmayan biçim' hatası veriyor. Neden?",
+      "code": "veriler = [\"elma\", \"armut\"]\nwith open(\"output.accdb\", \"w\", encoding=\"utf-8\") as dosya:\n    for veri in veriler:\n        dosya.write(f\"{veri}\\n\")",
+      "answer": "Dosya düz metin; .accdb uzantısı içeriği Access veritabanına çevirmez, metin için .txt (ya da .csv) kullanılmalı",
+      "options": [
+        "\"w\" yerine \"a\" kipi kullanılmalı",
+        "Dosya düz metin; .accdb uzantısı içeriği Access veritabanına çevirmez, metin için .txt (ya da .csv) kullanılmalı",
+        "encoding=\"utf-8\" Access ile uyumsuz; kaldırılmalı",
+        "with bloğu dosyayı kapattığı için Access açamıyor"
+      ],
+      "optionFeedback": {
+        "encoding=\"utf-8\" Access ile uyumsuz; kaldırılmalı": "Kodlama ne olursa olsun içerik düz metin kalır; Access veritabanı biçimi değildir.",
+        "with bloğu dosyayı kapattığı için Access açamıyor": "Dosyanın kapatılması doğrudur; başka programlar ancak kapandıktan sonra güvenle okur.",
+        "\"w\" yerine \"a\" kipi kullanılmalı": "Kip yalnızca silme/ekleme davranışını değiştirir; içerik yine düz metindir."
+      },
+      "hints": [
+        "Dosya adının sonu dosyanın içini değiştirir mi?",
+        "write ne tür veri yazar?"
+      ],
+      "explanation": "open ve write düz metin yazar. .accdb bir Access veritabanı biçimidir; adı öyle olan bir metin dosyası veritabanı olmaz. Doğru uzantı .txt'dir.",
+      "teacher": "ders8.py"
+    },
+    {
+      "id": "m8-q43",
+      "type": "code",
+      "topic": "girdileri-kaydet",
+      "sectionId": "with-lifecycle",
+      "difficulty": 2,
+      "prompt": "Hocanın programı: kullanıcı 'q' yazana kadar değerleri bir listeye topla, her değeri ayrı satır olarak output.txt'ye yaz. Sonra dosyayı yeniden açıp okuyarak 'satır: 3' ve değerleri virgülle 'elma, armut, kiraz' biçiminde yazdır.",
+      "starterCode": "veriler = []\nwhile True:\n    veri = input()\n    if veri == \"q\":\n        break\n    veriler.append(veri)\n# veriler'i output.txt'ye yaz, sonra dosyadan okuyup sonucu yazdır",
+      "answer": "veriler = []\nwhile True:\n    veri = input()\n    if veri == \"q\":\n        break\n    veriler.append(veri)\nwith open(\"output.txt\", \"w\", encoding=\"utf-8\") as dosya:\n    for veri in veriler:\n        dosya.write(f\"{veri}\\n\")\nwith open(\"output.txt\", encoding=\"utf-8\") as dosya:\n    satirlar = dosya.read().splitlines()\nprint(\"satır:\", len(satirlar))\nprint(\", \".join(satirlar))",
+      "exampleInput": "elma\narmut\nkiraz\nq",
+      "expectedOutput": "satır: 3\nelma, armut, kiraz",
+      "tests": [
+        {
+          "label": "Üç değer",
+          "stdin": "elma\narmut\nkiraz\nq",
+          "expectedOutput": "satır: 3\nelma, armut, kiraz"
+        },
+        {
+          "label": "Tek değer",
+          "stdin": "Ada\nq",
+          "expectedOutput": "satır: 1\nAda"
+        },
+        {
+          "label": "Boşluklu değer",
+          "stdin": "iki kelime\nüç\nq",
+          "expectedOutput": "satır: 2\niki kelime, üç"
+        }
+      ],
+      "hints": [
+        "Yazma: with open(\"output.txt\", \"w\", encoding=\"utf-8\") as dosya: ve her değer için dosya.write(f\"{veri}\\n\").",
+        "Okuma: dosya.read().splitlines() satırları sondaki \\n olmadan verir; \", \".join ile birleştir."
+      ],
+      "explanation": "Değerler önce listede toplanır, sonra satır satır yazılır. Dosyayı yeniden okumak, yazılanın gerçekten diske gittiğini gösterir; with bloğu kapanınca dosya kapatılır.",
+      "solutionCode": "veriler = []\nwhile True:\n    veri = input()\n    if veri == \"q\":\n        break\n    veriler.append(veri)\nwith open(\"output.txt\", \"w\", encoding=\"utf-8\") as dosya:\n    for veri in veriler:\n        dosya.write(f\"{veri}\\n\")\nwith open(\"output.txt\", encoding=\"utf-8\") as dosya:\n    satirlar = dosya.read().splitlines()\nprint(\"satır:\", len(satirlar))\nprint(\", \".join(satirlar))",
+      "teacher": "ders8.py"
     }
   ]
 }

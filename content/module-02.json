@@ -3,7 +3,7 @@
   "slug": "stringler",
   "title": "String'ler",
   "description": "Metinleri indeksle, dönüştür, biçimlendir ve byte dünyasına güvenle geçir.",
-  "contentVersion": 4,
+  "contentVersion": 5,
   "estimatedMinutes": 90,
   "practiceIds": [
     "m2-q01",
@@ -20,7 +20,19 @@
     "m2-q23",
     "m2-q26",
     "m2-q31",
-    "m2-q38"
+    "m2-q38",
+    "m2-q41",
+    "m2-q42",
+    "m2-q43",
+    "m2-q44",
+    "m2-q45",
+    "m2-q46",
+    "m2-q47",
+    "m2-q48",
+    "m2-q49",
+    "m2-q50",
+    "m2-q51",
+    "m2-q52"
   ],
   "sections": [
     {
@@ -59,7 +71,16 @@
           "url": "https://docs.python.org/3.12/library/stdtypes.html"
         }
       ],
-      "runtime": "browser"
+      "runtime": "browser",
+      "teacherNotes": [
+        {
+          "title": "Üç tırnaklı metnin uzunluğu satır sonlarını da sayar",
+          "source": "ders3.py",
+          "text": "Hocan duyuruyu üç tırnakla birkaç satıra yazdı ve len(duyuru) ile uzunluğunu buldu. Satır sonları da birer karakterdir (\\n), bu yüzden len görünen harflerden fazladır. Tek tırnaklı metnin içinde çift tırnak (ya da tersi) kaçış gerekmeden yazılabilir: 'Koordinatör:\"Yerler sınırlıdır\"'.",
+          "code": "etkinlik_adi = \"Python Atölyesi\"\nprint(etkinlik_adi[0], etkinlik_adi[-1], len(etkinlik_adi))\nslogan = \"\"\"Merak et\nKodla\nGeliştir\"\"\"\nprint(len(slogan), slogan.count(\"\\n\"))\nalinti = 'Koordinatör:\"Yerler sınırlıdır\"'\nprint(alinti)",
+          "expectedOutput": "P i 15\n23 2\nKoordinatör:\"Yerler sınırlıdır\""
+        }
+      ]
     },
     {
       "id": "slicing",
@@ -139,7 +160,16 @@
           "url": "https://docs.python.org/3.12/library/stdtypes.html"
         }
       ],
-      "runtime": "browser"
+      "runtime": "browser",
+      "teacherNotes": [
+        {
+          "title": "in ve not in: metnin içinde ara",
+          "source": "ders3.py, ders4.py, python_strings_genel_uygulama.py",
+          "text": "\"Python\" in cumle, metnin içinde o parçanın geçip geçmediğini True/False olarak verir; not in tersini sorar. Arama büyük/küçük harfe duyarlıdır: \"python\" bulunmaz, önce .lower() gerekir. Dikkat: hocanın etiketleri tek bir metin olduğu için \"bot\" gibi bir parça da bulunur, oysa öyle bir etiket yok. Gerçek etiket araması için metni listeye bölmek gerekir (split, M4). Hocanın input().upper() == \"E\" kalıbı da buraya bağlanır: cevap önce büyük harfe çevrilir, böylece \"e\" ve \"E\" ikisi de evet sayılır.",
+          "code": "cumle = \"Python öğrenmek eğlenceli\"\nprint(\"Python\" in cumle, \"Java\" in cumle)\nprint(\"python\" in cumle, \"python\" in cumle.lower())\netiketler = \"python, veri, yazilim, robotik\"\nprint(\"robotik\" not in etiketler)\nprint(\"bot\" in etiketler, \"ver\" in etiketler)\ncevap = \"e\"\nprint(cevap.upper() == \"E\")",
+          "expectedOutput": "True False\nFalse True\nFalse\nTrue True\nTrue"
+        }
+      ]
     },
     {
       "id": "formatting",
@@ -180,7 +210,16 @@
           "url": "https://docs.python.org/3.12/library/stdtypes.html"
         }
       ],
-      "runtime": "browser"
+      "runtime": "browser",
+      "teacherNotes": [
+        {
+          "title": "f-string içinde \\n ve print'in sep parametresi",
+          "source": "ders2.py, ders4.py, python_strings_genel_uygulama.py",
+          "text": "Hocan bütün değişkenleri tek bir f-string'de, aralarına \\n koyarak alt alta yazdırdı. Aynı işi print'in sep parametresi de yapar: sep=\"\\n\" değerlerin arasına boşluk yerine satır sonu koyar. f-string'de değer yalnızca süslü parantez içinde yerine konur: (is_even) düz metin olarak kalır, {is_even} ise değeri yazar. None da metne çevrilip \"None\" olarak görünür.",
+          "code": "musteri_adi = \"Beren\"\ntost_adedi = 2\nindirim = None\nprint(f'{musteri_adi}\\n{tost_adedi}\\n{indirim}')\nprint(\"Python\", \"Atölyesi\", sep=\"\\n\")\nprint(\"a\", \"b\", \"c\", sep=\" | \")\nnumber = 6\nis_even = number % 2 == 0\nprint(f\"number çift mi? (is_even)\")\nprint(f\"{number} çift mi? {is_even}\")",
+          "expectedOutput": "Beren\n2\nNone\nPython\nAtölyesi\na | b | c\nnumber çift mi? (is_even)\n6 çift mi? True"
+        }
+      ]
     },
     {
       "id": "escape-raw",
@@ -219,7 +258,16 @@
           "url": "https://docs.python.org/3.12/library/stdtypes.html"
         }
       ],
-      "runtime": "browser"
+      "runtime": "browser",
+      "teacherNotes": [
+        {
+          "title": "Yazıyı renkli ve kalın yapmak: ANSI kaçış kodları",
+          "source": "ders3.py",
+          "text": "\\033, sekizlik (octal) yazımla ESC karakteridir (kodu 27; \\x1b ile aynı). Terminal ESC[ ... m dizisini görünce yazının stilini değiştirir: 1 kalın, 4 altı çizili, 31 kırmızı, 32 yeşil, 33 sarı, 34 mavi, 0 her şeyi sıfırla. Kodlar ; ile birleşir: 1;34 kalın mavidir. Kod ekranda görünmez ama metnin içindedir, bu yüzden len'i artırır. Stili \\033[0m ile kapatmazsan sonraki her şey o renkte kalır. Bu sitenin çıktı paneli kodları terminal gibi boyar; eski Windows komut ekranında ise düz karakter olarak görünebilirler.",
+          "code": "print(\"\\033[1;34mBaşlayalım\\033[0m\")\nprint(\"\\033[31mHata\\033[0m ve \\033[32mBaşarı\\033[0m\")\nprint(\"\\033[4mAltı çizili\\033[0m normal\")\nmesaj = \"\\033[1mA\\033[0m\"\nprint(len(mesaj), mesaj == \"A\")\nprint(\"\\033\" == \"\\x1b\", ord(\"\\033\"))",
+          "expectedOutput": "\u001b[1;34mBaşlayalım\u001b[0m\n\u001b[31mHata\u001b[0m ve \u001b[32mBaşarı\u001b[0m\n\u001b[4mAltı çizili\u001b[0m normal\n9 False\nTrue 27"
+        }
+      ]
     },
     {
       "id": "immutability",
@@ -300,7 +348,16 @@
           "url": "https://docs.python.org/3.12/library/stdtypes.html"
         }
       ],
-      "runtime": "browser"
+      "runtime": "browser",
+      "teacherNotes": [
+        {
+          "title": "chr ve ord: karakterlerin sayı karşılıkları",
+          "source": "ders3.py",
+          "text": "Her karakterin bir sayı kodu vardır. ord(\"A\") 65'i, chr(65) \"A\"yı verir; chr(32) boşluktur. Hocanın print(\"Python\", chr(32), 101) satırında print zaten değerlerin arasına birer boşluk koyar, chr(32) de bir boşluk olduğundan Python ile 101 arasında üç boşluk görünür; 101 burada sayıdır, chr(101) olsaydı \"e\" yazılırdı. ord(\"A\") + ord(\"B\") iki kodu toplar: 131. Hocanın ödevi 'Hello World ne kadar yer tutuyor?' için iki cevap var: len 11 karakter sayar (boşluk da karakterdir); UTF-8 bayt sayısı ise .encode(\"utf-8\") ile bulunur ve Türkçe harflerde karakter sayısından büyüktür.",
+          "code": "print(\"Python\", chr(32), 101)\nprint(\"Python\" + chr(32) + chr(101))\ntoplam = ord(\"A\") + ord(\"B\")\nprint(toplam, chr(ord(\"A\") + 1))\nprint(len(\"Hello World\"), len(\"Hello World\".encode(\"utf-8\")))\nprint(len(\"Merhaba Dünya\"), len(\"Merhaba Dünya\".encode(\"utf-8\")))",
+          "expectedOutput": "Python   101\nPython e\n131 B\n11 11\n13 14"
+        }
+      ]
     },
     {
       "id": "bytes-vs-str",
@@ -1304,6 +1361,349 @@
         }
       ],
       "exampleInput": "Ada\n87.46"
+    },
+    {
+      "id": "m2-q41",
+      "type": "output",
+      "topic": "ansi-len",
+      "sectionId": "escape-raw",
+      "difficulty": 2,
+      "prompt": "Renk kodlu bir metnin uzunluğu soruluyor. Çıktı ne olur?",
+      "code": "print(len(\"\\033[1;34mHi\\033[0m\"))",
+      "expectedOutput": "13",
+      "options": [
+        "13",
+        "2",
+        "19",
+        "9"
+      ],
+      "optionFeedback": {
+        "2": "Kodlar ekranda görünmez ama metnin içindedir; len onları da sayar.",
+        "19": "\\033 yazımı dört değil tek bir karakterdir (ESC).",
+        "9": "Kodları say: \\033[1;34m 7, \\033[0m 4 karakterdir."
+      },
+      "hints": [
+        "\\033 kaç karakterdir?",
+        "ESC [ 1 ; 3 4 m dizisini harf harf say."
+      ],
+      "explanation": "\\033[1;34m 7 karakter (ESC, [, 1, ;, 3, 4, m), Hi 2, \\033[0m 4 karakterdir: toplam 13.",
+      "answer": "13",
+      "teacher": "ders3.py"
+    },
+    {
+      "id": "m2-q42",
+      "type": "bug",
+      "topic": "ansi-sifirlama",
+      "sectionId": "escape-raw",
+      "difficulty": 3,
+      "prompt": "Hocan 'A,n,a' harflerini farklı stillerde yazdırmak istedi. Ekranda virgüller ve son harf görünmüyor, 'Program bitti' de kalın ve mavi kalıyor. Neden?",
+      "code": "kelime = \"Ankara\"\nprint(f\"\\033[1m{kelime[0]}\\033,\\033[34m{kelime[1]}\\033,{kelime[-1]}\")\nprint(\"Program bitti\")",
+      "answer": "Stil hiçbir yerde \\033[0m ile sıfırlanmıyor; ayrıca \\033, tamamlanmamış bir kaçış dizisi, terminal virgülü ve ardından gelen harfi kodun parçası sanıp yutuyor",
+      "options": [
+        "34 kırmızının kodu olduğu için yazı yanlış renkte",
+        "Stil hiçbir yerde \\033[0m ile sıfırlanmıyor; ayrıca \\033, tamamlanmamış bir kaçış dizisi, terminal virgülü ve ardından gelen harfi kodun parçası sanıp yutuyor",
+        "f-string içinde \\033 kullanılamaz",
+        "kelime[-1] boş metin döndürüyor"
+      ],
+      "optionFeedback": {
+        "f-string içinde \\033 kullanılamaz": "Kaçış dizileri f-string'de de çalışır; ilk harf gerçekten kalın görünüyor.",
+        "kelime[-1] boş metin döndürüyor": "kelime[-1] 'a'dır; onu terminal yutuyor.",
+        "34 kırmızının kodu olduğu için yazı yanlış renkte": "34 mavidir (31 kırmızı); sorun rengin hiç kapatılmaması."
+      },
+      "hints": [
+        "Stili kapatan kod hangisi ve bu satırda var mı?",
+        "\\033'tan sonra [ gelmezse terminal ne yapar?"
+      ],
+      "explanation": "Her renk/kalınlık \\033[0m ile kapatılmazsa sonraki bütün çıktıya bulaşır. \\033'tan sonra [ yerine virgül gelince terminal bunu başka bir kaçış dizisinin başı sanar ve virgülü, sonda da 'a' harfini yutar. Doğrusu: f\"\\033[1m{kelime[0]}\\033[0m,\\033[34m{kelime[1]}\\033[0m,{kelime[-1]}\".",
+      "teacher": "ders3.py"
+    },
+    {
+      "id": "m2-q43",
+      "type": "output",
+      "topic": "ord-toplam",
+      "sectionId": "unicode-encoding",
+      "difficulty": 1,
+      "prompt": "Hocanın ord örneği. Çıktı ne olur?",
+      "code": "toplam = ord('A') + ord('B')\nprint(toplam)",
+      "expectedOutput": "131",
+      "options": [
+        "3",
+        "TypeError verir",
+        "131",
+        "AB"
+      ],
+      "optionFeedback": {
+        "AB": "ord harfi değil, harfin sayı kodunu verir; sayılar toplanır.",
+        "3": "Kodlar alfabedeki sıra değildir: 'A' 65, 'B' 66.",
+        "TypeError verir": "İki tam sayı toplanıyor; hata yok."
+      },
+      "hints": [
+        "ord('A') kaçtır?",
+        "65 + 66"
+      ],
+      "explanation": "ord('A') 65, ord('B') 66'dır; toplamları 131.",
+      "answer": "131",
+      "teacher": "ders3.py"
+    },
+    {
+      "id": "m2-q44",
+      "type": "output",
+      "topic": "chr-ord",
+      "sectionId": "unicode-encoding",
+      "difficulty": 2,
+      "prompt": "chr ve ord birlikte. Çıktı ne olur?",
+      "code": "print(\"[\" + chr(32) + \"]\", chr(101), ord(\"a\") - ord(\"A\"))",
+      "expectedOutput": "[ ] e 32",
+      "options": [
+        "[32] 101 32",
+        "[ ] e -32",
+        "[] e 32",
+        "[ ] e 32"
+      ],
+      "optionFeedback": {
+        "[32] 101 32": "chr sayıyı karaktere çevirir: chr(32) boşluk, chr(101) 'e'.",
+        "[ ] e -32": "Küçük harflerin kodları büyüklerden 32 fazladır: 97 - 65.",
+        "[] e 32": "chr(32) boş metin değil, bir boşluk karakteridir."
+      },
+      "hints": [
+        "chr(32) hangi karakter?",
+        "ord('a') 97, ord('A') 65."
+      ],
+      "explanation": "chr(32) boşluk, chr(101) 'e'dir; küçük ve büyük harf kodları arasındaki fark 32'dir.",
+      "answer": "[ ] e 32",
+      "teacher": "ders3.py"
+    },
+    {
+      "id": "m2-q45",
+      "type": "code",
+      "topic": "hello-world-boyut",
+      "sectionId": "unicode-encoding",
+      "difficulty": 2,
+      "prompt": "Hocanın ödevi: 'Hello World ne kadar yer tutuyor?' Bir satır oku; karakter sayısını, boşluklar hariç karakter sayısını ve UTF-8 bayt sayısını 'karakter: 11', 'boşluksuz: 10', 'bayt: 11' biçiminde yaz.",
+      "starterCode": "text = input()\nprint(\"karakter:\", len(text))\n# boşluksuz ve bayt satırlarını ekle",
+      "answer": "text = input()\nprint(\"karakter:\", len(text))\nprint(\"boşluksuz:\", len(text.replace(\" \", \"\")))\nprint(\"bayt:\", len(text.encode(\"utf-8\")))",
+      "exampleInput": "Hello World",
+      "expectedOutput": "karakter: 11\nboşluksuz: 10\nbayt: 11",
+      "tests": [
+        {
+          "label": "Hocanın örneği",
+          "stdin": "Hello World",
+          "expectedOutput": "karakter: 11\nboşluksuz: 10\nbayt: 11"
+        },
+        {
+          "label": "Türkçe harf",
+          "stdin": "Merhaba Dünya",
+          "expectedOutput": "karakter: 13\nboşluksuz: 12\nbayt: 14"
+        },
+        {
+          "label": "Tek harf",
+          "stdin": "ğ",
+          "expectedOutput": "karakter: 1\nboşluksuz: 1\nbayt: 2"
+        }
+      ],
+      "hints": [
+        "Boşlukları silmek için text.replace(\" \", \"\") ya da len(text) - text.count(\" \").",
+        "Bayt sayısı: len(text.encode(\"utf-8\"))."
+      ],
+      "explanation": "len karakter sayar; boşluk da bir karakterdir. UTF-8'de İngilizce harfler 1, ğ ve ü gibi harfler 2 bayt tutar.",
+      "solutionCode": "text = input()\nprint(\"karakter:\", len(text))\nprint(\"boşluksuz:\", len(text.replace(\" \", \"\")))\nprint(\"bayt:\", len(text.encode(\"utf-8\")))",
+      "teacher": "ders3.py"
+    },
+    {
+      "id": "m2-q46",
+      "type": "output",
+      "topic": "in",
+      "sectionId": "methods",
+      "difficulty": 1,
+      "prompt": "Metin içinde arama yapılıyor. Çıktı ne olur?",
+      "code": "cumle = \"Python öğrenmek eğlenceli\"\nprint(\"Python\" in cumle, \"Java\" in cumle, \"python\" in cumle)",
+      "expectedOutput": "True False False",
+      "options": [
+        "False False False",
+        "True False False",
+        "True False True",
+        "True True False"
+      ],
+      "optionFeedback": {
+        "True False True": "in büyük/küçük harfe duyarlıdır: 'python' ile 'Python' farklıdır.",
+        "True True False": "Cümlede 'Java' geçmiyor.",
+        "False False False": "'Python' cümlenin başında aynen geçiyor."
+      },
+      "hints": [
+        "in büyük/küçük harfe duyarlı mı?",
+        "Cümlede 'Java' var mı?"
+      ],
+      "explanation": "'Python' aynen geçer, 'Java' geçmez; 'python' küçük harfle yazıldığı için bulunmaz.",
+      "answer": "True False False",
+      "teacher": "ders3.py"
+    },
+    {
+      "id": "m2-q47",
+      "type": "output",
+      "topic": "etiket-tuzagi",
+      "sectionId": "methods",
+      "difficulty": 2,
+      "prompt": "Hocanın etiketleri tek bir metin. Çıktı ne olur?",
+      "code": "etiketler = \"python, veri, yazilim, robotik\"\nprint(\"bot\" in etiketler, \"robotik\" not in etiketler)",
+      "expectedOutput": "True False",
+      "options": [
+        "False True",
+        "True True",
+        "True False",
+        "False False"
+      ],
+      "optionFeedback": {
+        "False False": "in tam etiket değil, metnin herhangi bir parçasını arar: 'robotik' içinde 'bot' geçer.",
+        "False True": "'robotik' metinde geçiyor; not in False verir.",
+        "True True": "'robotik' metinde var, bu yüzden not in False'tur."
+      },
+      "hints": [
+        "in tam kelime mi arar, yoksa herhangi bir parça mı?",
+        "'robotik' kelimesinin içinde 'bot' var mı?"
+      ],
+      "explanation": "Etiketler tek bir metin olduğundan 'bot' parçası 'robotik'in içinde bulunur. Gerçek etiket araması için metni listeye bölmek gerekir (M4).",
+      "answer": "True False",
+      "teacher": "ders3.py"
+    },
+    {
+      "id": "m2-q48",
+      "type": "bug",
+      "topic": "fstring-parantez",
+      "sectionId": "formatting",
+      "difficulty": 1,
+      "prompt": "Ekranda 'number çift mi ? True' yerine 'number çift mi ? (is_even)' yazıyor. Hata nerede?",
+      "code": "number = 6\nis_even = number % 2 == 0\nprint(f\"number çift mi ? (is_even)\")",
+      "answer": "f-string'de değer süslü parantezle yazılır: {is_even}; normal parantez düz metin olarak kalır",
+      "options": [
+        "f harfi tırnaktan sonra yazılmalı",
+        "is_even bir bool olduğu için f-string'de gösterilemez",
+        "number % 2 == 0 bir sayı döndürür",
+        "f-string'de değer süslü parantezle yazılır: {is_even}; normal parantez düz metin olarak kalır"
+      ],
+      "optionFeedback": {
+        "f harfi tırnaktan sonra yazılmalı": "f, tırnaktan önce yazılır; burada doğru.",
+        "is_even bir bool olduğu için f-string'de gösterilemez": "{is_even} True ya da False olarak görünür.",
+        "number % 2 == 0 bir sayı döndürür": "== karşılaştırması bool döndürür; is_even True'dur."
+      },
+      "hints": [
+        "f-string'de değerin yerine konması için hangi parantez gerekir?",
+        "number kelimesi de neden sayı olarak görünmüyor?"
+      ],
+      "explanation": "f-string yalnızca {} içindeki ifadeleri değerle değiştirir. (is_even) ve number düz metindir; doğrusu f\"{number} çift mi ? {is_even}\".",
+      "teacher": "ders4.py"
+    },
+    {
+      "id": "m2-q49",
+      "type": "fill",
+      "topic": "sep",
+      "sectionId": "formatting",
+      "difficulty": 1,
+      "prompt": "Değerleri alt alta yazdıran print parametresini tamamla.",
+      "code": "print(\"Python\", \"Atölyesi\", ___=\"\\n\")",
+      "answer": "sep",
+      "expectedOutput": "Python\nAtölyesi",
+      "hints": [
+        "Değerlerin arasına ne konacağını belirleyen parametre.",
+        "Varsayılanı bir boşluktur."
+      ],
+      "explanation": "sep, print'in değerler arasına koyduğu ayırıcıdır; varsayılan boşluk yerine \"\\n\" verilince her değer ayrı satıra yazılır.",
+      "acceptedAnswers": [
+        "sep"
+      ],
+      "solutionCode": "print(\"Python\", \"Atölyesi\", sep=\"\\n\")",
+      "teacher": "python_strings_genel_uygulama.py"
+    },
+    {
+      "id": "m2-q50",
+      "type": "output",
+      "topic": "fstring-satir",
+      "sectionId": "formatting",
+      "difficulty": 1,
+      "prompt": "Tek bir f-string ile üç değer yazdırılıyor. Çıktı ne olur?",
+      "code": "musteri_adi = \"Beren\"\ntost_adedi = 2\nindirim = None\nprint(f'{musteri_adi}\\n{tost_adedi}\\n{indirim}')",
+      "expectedOutput": "Beren\n2\nNone",
+      "options": [
+        "Beren 2 None",
+        "Beren / 2 / None",
+        "Beren\\n2\\nNone",
+        "Beren / 2"
+      ],
+      "optionFeedback": {
+        "Beren\\n2\\nNone": "\\n, f-string içinde de satır sonuna dönüşür.",
+        "Beren / 2": "None da yazdırılır; boş satır değil 'None' görünür.",
+        "Beren 2 None": "Değerlerin arasında boşluk değil satır sonu var."
+      },
+      "hints": [
+        "\\n f-string içinde ne olur?",
+        "None nasıl yazdırılır?"
+      ],
+      "explanation": "\\n satır sonudur; her değer ayrı satıra yazılır. None metne çevrilince 'None' görünür.",
+      "answer": "Beren / 2 / None",
+      "teacher": "ders2.py"
+    },
+    {
+      "id": "m2-q51",
+      "type": "code",
+      "topic": "upper-evet",
+      "sectionId": "methods",
+      "difficulty": 2,
+      "prompt": "Hocanın sorusu: deneyim, boş zaman ve ilgi için E/H cevapları okunuyor; kullanıcı küçük harf de yazabilir. Her cevabı True/False olarak 'deneyim: True' biçiminde yaz, sonra üçü de evetse 'hepsi: True'. Şu an küçük 'e' evet sayılmıyor; düzelt.",
+      "starterCode": "has_experience = input() == \"E\"\nhas_freetime = input() == \"E\"\ninterest = input() == \"E\"\nprint(\"deneyim:\", has_experience)\nprint(\"boş zaman:\", has_freetime)\nprint(\"ilgi:\", interest)\nprint(\"hepsi:\", has_experience and has_freetime and interest)",
+      "answer": "has_experience = input().upper() == \"E\"\nhas_freetime = input().upper() == \"E\"\ninterest = input().upper() == \"E\"\nprint(\"deneyim:\", has_experience)\nprint(\"boş zaman:\", has_freetime)\nprint(\"ilgi:\", interest)\nprint(\"hepsi:\", has_experience and has_freetime and interest)",
+      "exampleInput": "E\ne\nH",
+      "expectedOutput": "deneyim: True\nboş zaman: True\nilgi: False\nhepsi: False",
+      "tests": [
+        {
+          "label": "Karışık harf",
+          "stdin": "E\ne\nH",
+          "expectedOutput": "deneyim: True\nboş zaman: True\nilgi: False\nhepsi: False"
+        },
+        {
+          "label": "Hepsi küçük evet",
+          "stdin": "e\ne\ne",
+          "expectedOutput": "deneyim: True\nboş zaman: True\nilgi: True\nhepsi: True"
+        },
+        {
+          "label": "Başka harf",
+          "stdin": "h\nX\nE",
+          "expectedOutput": "deneyim: False\nboş zaman: False\nilgi: True\nhepsi: False"
+        }
+      ],
+      "hints": [
+        "Cevabı karşılaştırmadan önce büyük harfe çevir.",
+        "input().upper() == \"E\""
+      ],
+      "explanation": "upper() cevabı büyük harfe çevirir; böylece 'e' ve 'E' ikisi de \"E\"ye eşit olur.",
+      "solutionCode": "has_experience = input().upper() == \"E\"\nhas_freetime = input().upper() == \"E\"\ninterest = input().upper() == \"E\"\nprint(\"deneyim:\", has_experience)\nprint(\"boş zaman:\", has_freetime)\nprint(\"ilgi:\", interest)\nprint(\"hepsi:\", has_experience and has_freetime and interest)",
+      "teacher": "ders4.py"
+    },
+    {
+      "id": "m2-q52",
+      "type": "output",
+      "topic": "uc-tirnak-len",
+      "sectionId": "indexing",
+      "difficulty": 2,
+      "prompt": "Üç satırlık bir metnin uzunluğu soruluyor. Çıktı ne olur?",
+      "code": "slogan = \"\"\"Merak et\nKodla\nGeliştir\"\"\"\nprint(len(slogan))",
+      "expectedOutput": "23",
+      "options": [
+        "21",
+        "19",
+        "3",
+        "23"
+      ],
+      "optionFeedback": {
+        "21": "Satır sonları da (\\n) birer karakterdir.",
+        "19": "Boşluk ('Merak et' içindeki) ve satır sonları da sayılır.",
+        "3": "len satır değil karakter sayar."
+      },
+      "hints": [
+        "Satır sonu bir karakter mi?",
+        "8 + 1 + 5 + 1 + 8"
+      ],
+      "explanation": "'Merak et' 8, 'Kodla' 5, 'Geliştir' 8 karakter; iki satır sonuyla birlikte 23.",
+      "answer": "23",
+      "teacher": "ders3.py"
     }
   ]
 }

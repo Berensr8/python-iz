@@ -6,6 +6,13 @@ import { LoaderCircle, Play, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { CodeTest } from "@/lib/learning-types";
 import { pythonErrorHint } from "@/lib/python-error-hint";
+import { hasAnsi, parseAnsi } from "@/lib/ansi";
+
+/** Program output; terminal colour codes are drawn as colour, bold and underline (see lib/ansi.ts). */
+export function AnsiText({ text }: { text: string }) {
+  if (!hasAnsi(text)) return <>{text}</>;
+  return <>{parseAnsi(text).map((segment, index) => <span key={index} style={{ color: segment.color ?? undefined, fontWeight: segment.bold ? 700 : undefined, textDecoration: segment.underline ? "underline" : undefined }}>{segment.text}</span>)}</>;
+}
 
 export type RunResult = {
   ok: boolean; output: string; version?: string | null;
@@ -88,11 +95,11 @@ export function CodeRunner({ initialCode, expectedOutput, compact = false, onRun
       </label>
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <Button onClick={execute} disabled={running || readOnly}>{running ? <LoaderCircle className="size-4 animate-spin" /> : <Play className="size-4" />} {running ? "Hazırlanıyor / çalışıyor" : "Çalıştır"}</Button>
-        {expectedOutput !== undefined && <span className="text-xs text-slate-400">Örnek çıktı: <code>{expectedOutput.replace(/\n/g, " ↵ ")}</code></span>}
+        {expectedOutput !== undefined && <span className="text-xs text-slate-400">Örnek çıktı: <code><AnsiText text={expectedOutput.replace(/\n/g, " ↵ ")} /></code></span>}
       </div>
       <div role="status" className={`mt-3 border p-3 font-mono text-sm ${result?.ok ? "border-emerald-500/40 text-emerald-300" : result ? "border-rose-500/40 text-rose-300" : "border-white/10 text-slate-400"}`}>
         <span className="mb-2 block text-[10px]">ÇIKTI {result?.version ? `· Python ${result.version}` : ""}</span>
-        <pre className="whitespace-pre-wrap break-words">{result ? result.output || "Tamamlandı; program çıktı üretmedi." : "Çalıştırınca sonuç burada görünecek."}</pre>
+        <pre className="whitespace-pre-wrap break-words">{result ? (result.output ? <AnsiText text={result.output} /> : "Tamamlandı; program çıktı üretmedi.") : "Çalıştırınca sonuç burada görünecek."}</pre>
       </div>
       {hint && <p role="note" className="mt-3 border-l-2 border-amber-400 pl-3 text-sm leading-6 text-amber-200"><strong>İpucu: </strong>{hint}</p>}
     </div>

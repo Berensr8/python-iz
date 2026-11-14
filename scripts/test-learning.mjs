@@ -4,6 +4,7 @@ import { loadPyodide } from "pyodide";
 import { defaultProgress, parseProgress, markStudy, recordWriting, studyDay, exportProgress, importProgress, mergeProgress, encodeTransfer, decodeTransfer } from "../lib/progress-repository.ts";
 import { isAnswerCorrect, wrongOptionFeedback, answerKind, selectedAnswer } from "../lib/answer-check.ts";
 import { pythonErrorHint } from "../lib/python-error-hint.ts";
+import { parseAnsi, stripAnsi } from "../lib/ansi.ts";
 import { completeLesson } from "../lib/progress-repository.ts";
 import { examQuestions, examByModule, examPassCount, milestoneAvailable, workshopSteps, workshopComplete, attemptLabel } from "../lib/milestones.ts";
 import { createQuiz, answerQuiz, nextQuizQuestion, finishQuiz, expireQuiz, saveQuizDraft, initialDraft } from "../lib/quiz-engine.ts";
@@ -292,6 +293,41 @@ for (const module of modules.filter(item => item.id >= 11)) {
   });
 }
 // Yerel Python örnekleri tarayıcıda çalışmaz (thread, süreç); npm run verify:local ile CPython'da doğrulanır.
+// Hocanın ders içi programlarından gelen notlar ve sorular (scripts/content-builders/add_teacher_content.py).
+check("Hocanın soruları kaynak dosyasını taşır, pratikte yer alır; notlar eksiksiz", () => {
+  const files = new Set(["ders1.py", "ders2.py", "ders3.py", "ders4.py", "ders8.py", "python_strings_genel_uygulama.py"]);
+  let questionCount = 0, noteCount = 0;
+  for (const module of modules) {
+    for (const question of module.questions.filter(item => item.teacher)) {
+      questionCount++;
+      assert.ok(files.has(question.teacher), `${question.id}: bilinmeyen kaynak ${question.teacher}`);
+      assert.ok(module.practiceIds.includes(question.id), `${question.id}: pratikte yok`);
+    }
+    for (const section of module.sections) for (const note of section.teacherNotes ?? []) {
+      noteCount++;
+      assert.ok(note.title && note.text && note.code && note.expectedOutput, `m${module.id}:${section.id}`);
+      assert.ok(note.source.split(", ").every(file => files.has(file)), `m${module.id}:${section.id}: ${note.source}`);
+    }
+  }
+  assert.ok(questionCount >= 30 && noteCount >= 13, `${questionCount} soru, ${noteCount} not`);
+  // Kayıtlı pratik oturumu yeniden okununca "Hocanın sorusu" etiketi kaybolmamalı (şema bilinmeyen alanları atar).
+  const teacherQuestion = modules.flatMap(module => module.questions).find(question => question.teacher);
+  const reloaded = parseProgress(JSON.parse(JSON.stringify({ ...defaultProgress, activeQuiz: createQuiz("hoca", 1, "practice", [teacherQuestion], false) })));
+  assert.equal(reloaded.activeQuiz?.questions[0].teacher, teacherQuestion.teacher);
+});
+check("Terminal renk kodları çıktıda terminal gibi çözülür", () => {
+  const segments = parseAnsi("\x1b[1;34mBaşlayalım\x1b[0m son");
+  assert.deepEqual(segments.map(segment => [segment.text, segment.bold, segment.color !== null]), [["Başlayalım", true, true], [" son", false, false]]);
+  assert.equal(stripAnsi("\x1b[4mAltı\x1b[24m çizili"), "Altı çizili");
+  assert.equal(parseAnsi("\x1b[4mx")[0].underline, true);
+  // Hocanın satırı: "\033," tamamlanmamış bir dizi; terminal virgülü ve ardından gelen harfi yutar, stil açık kalır.
+  const teacherLine = "\x1b[1mA\x1b,\x1b[34mn\x1b,a\nProgram bitti";
+  assert.equal(stripAnsi(teacherLine), "An\nProgram bitti");
+  const last = parseAnsi(teacherLine).at(-1);
+  assert.ok(last.bold && last.color !== null, "sıfırlanmayan stil sonraki satıra da geçer");
+  assert.equal(stripAnsi("düz metin"), "düz metin");
+  assert.equal(stripAnsi("sonda ESC\x1b"), "sonda ESC");
+});
 check("Yerel Python örnekleri yalnız 'mixed' bölümlerde ve eksiksiz", () => {
   for (const module of modules) for (const section of module.sections.filter(item => item.localExample)) {
     const { code, output, note } = section.localExample;
@@ -311,7 +347,7 @@ check("M1–M5 ders ve sorularında henüz öğretilmemiş yapı yok", () => {
   const found = [];
   for (const module of modules.filter(item => item.id <= 5)) {
     const items = [
-      ...module.sections.flatMap(section => [[`m${module.id}:${section.id}`, section.code], [`m${module.id}:${section.id}`, section.realCode]]),
+      ...module.sections.flatMap(section => [[`m${module.id}:${section.id}`, section.code], [`m${module.id}:${section.id}`, section.realCode], ...(section.teacherNotes ?? []).map(note => [`m${module.id}:${section.id}`, note.code])]),
       ...module.questions.map(question => [question.id, [question.code, question.starterCode, question.solutionCode].filter(Boolean).join("\n")]),
       ...tasks.filter(task => task.moduleId === module.id).map(task => [task.id, `${task.starterCode}\n${task.solution}`]),
     ];
@@ -419,8 +455,9 @@ check("Seçenekler her oturumda karışır: doğru cevap hep aynı konumda deği
   }
   const first = positionsOf("oturum-a").filter(index => index === 0).length / choiceQuestions.length;
   assert.ok(first < 0.4, `doğru cevap %${Math.round(first * 100)} oranında ilk sırada`);
-  const original = choiceQuestions.filter(q => q.options[0] === q.answer).length / choiceQuestions.length;
-  assert.ok(original > 0.6, "içerikte doğru cevap çoğunlukla ilk sırada; karıştırma bu yüzden şart");
+  // Karıştırma içerikteki sırayı gerçekten değiştirmeli (dört seçenekte beklenen oran yaklaşık %75).
+  const moved = quiz.questions.filter(q => { const original = choiceQuestions.find(item => item.id === q.id); return original.options.indexOf(original.answer) !== q.options.indexOf(q.answer); }).length / quiz.questions.length;
+  assert.ok(moved > 0.5, `doğru cevabın yeri yalnızca %${Math.round(moved * 100)} soruda değişti`);
 });
 check("Karıştırma aynı oturumda kararlı (yenilemede sıra değişmez), oturumlar arasında farklı, kayıt-okuma sonrası aynı", () => {
   assert.deepEqual(positionsOf("oturum-a"), positionsOf("oturum-a"));

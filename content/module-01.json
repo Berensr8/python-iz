@@ -3,7 +3,7 @@
   "slug": "temeller",
   "title": "Temeller",
   "description": "Python kodunun yapı taşlarını okuyup takip etmeyi öğren.",
-  "contentVersion": 4,
+  "contentVersion": 5,
   "estimatedMinutes": 95,
   "practiceIds": [
     "m1-q01",
@@ -20,7 +20,16 @@
     "m1-q23",
     "m1-q26",
     "m1-q31",
-    "m1-q38"
+    "m1-q38",
+    "m1-q41",
+    "m1-q42",
+    "m1-q43",
+    "m1-q44",
+    "m1-q45",
+    "m1-q46",
+    "m1-q47",
+    "m1-q48",
+    "m1-q49"
   ],
   "sections": [
     {
@@ -61,7 +70,23 @@
         }
       ],
       "runtime": "mixed",
-      "runtimeNote": "print örnekleri tarayıcıda çalışır. Kurulum, REPL ve terminal komutları kendi bilgisayarında uygulanır."
+      "runtimeNote": "print örnekleri tarayıcıda çalışır. Kurulum, REPL ve terminal komutları kendi bilgisayarında uygulanır.",
+      "teacherNotes": [
+        {
+          "title": "Üç tırnakla kod bloğunu kapatmak",
+          "source": "ders1.py, ders2.py, ders4.py, ders8.py",
+          "text": "Hocan denediği kodları silmek yerine üç tırnak (\"\"\" ... \"\"\") arasına aldı. Bu bir yorum değildir: Python onu hiçbir değişkene atanmamış bir metin olarak okur ve hiçbir şey yapmadan geçer, bu yüzden içindeki kod çalışmaz. Gerçek yorum # ile yazılır. Farkı şu durumlarda görürsün: bloğun içinde de \"\"\" geçerse metin erken kapanır ve SyntaxError alırsın; REPL'de bu metin ekrana geri yazılır. Satırları kapatmanın güvenli yolu, editörde seçip Ctrl+/ ile her satırın başına # koymaktır. Fonksiyonların en başındaki üç tırnaklı metin ise özel bir işe yarar (docstring, M6).",
+          "code": "print(\"Hello, World!\")  # Bu bir yorum satırı\n\"\"\"\nİnanmazsın bu da bir yorum satırı\nprint(\"Bu satır çalışmaz\")\n\"\"\"\n#print(\"Goodbye!\")\nprint(\"Bitti\")",
+          "expectedOutput": "Hello, World!\nBitti"
+        },
+        {
+          "title": "type(x) tek başına neden hiçbir şey yazmadı?",
+          "source": "ders8.py",
+          "text": "Hocanın programında type(status) satırı tek başına duruyor. REPL'de bu satır sonucu hemen gösterir (<class 'str'>), ama bir .py dosyasında sonuç hesaplanır ve kimseye gösterilmeden atılır. Dosyada bir şeyi görmek için print gerekir. Aynı şey status + \"!\" gibi her tek başına duran ifade için geçerlidir.",
+          "code": "status = \"Calm\"\ntype(status)          # dosyada sonuç ekrana yazılmaz\nstatus + \"!\"          # bu da hesaplanıp atılır\nprint(type(status))   # görmek için print gerekir",
+          "expectedOutput": "<class 'str'>"
+        }
+      ]
     },
     {
       "id": "variables-types",
@@ -182,7 +207,16 @@
           "url": "https://docs.python.org/3.12/library/stdtypes.html"
         }
       ],
-      "runtime": "browser"
+      "runtime": "browser",
+      "teacherNotes": [
+        {
+          "title": "/ her zaman float verir; % kalanı verir; += kısayolları",
+          "source": "ders2.py, ders4.py",
+          "text": "10 / 2 tam bölünse bile 5.0 verir: / işlecinin sonucu her zaman float'tır. Tam sayı bölmesi için // kullanılır. % bölümden kalanı verir: 7 % 3 = 1, ve bir sayının çift olup olmadığını number % 2 == 0 ile anlarsın. count += 4, count = count + 4'ün kısa yazımıdır; *=, -= ve /= de aynı mantıkla çalışır.",
+          "code": "a = 5.2\nb = 2.6\nprint(a / b)\nprint(7 % 3, 6 % 2 == 0)\nbolum = 10 / 2\nprint(bolum, type(bolum), 10 // 2)\ncount = 0\ncount += 4\ncount *= 2\ncount -= 1\nprint(count)",
+          "expectedOutput": "2.0\n1 True\n5.0 <class 'float'> 5\n7"
+        }
+      ]
     },
     {
       "id": "comparison-logic",
@@ -222,7 +256,16 @@
           "url": "https://docs.python.org/3.12/library/stdtypes.html"
         }
       ],
-      "runtime": "browser"
+      "runtime": "browser",
+      "teacherNotes": [
+        {
+          "title": "Zincirleme karşılaştırma: 1 < 1 + 0 < 1",
+          "source": "ders8.py",
+          "text": "Python'da a < b < c, a < b and b < c demektir; birçok dildeki gibi önce (a < b) hesaplanıp sonuç c ile karşılaştırılmaz. Ayrıca + işlemi < karşılaştırmasından önce yapılır. Hocanın satırında önce 1 + 0 = 1 hesaplanır, sonra 1 < 1 and 1 < 1 sorulur: False; not False ise True'dur. True ve False aslında sayıdır (True == 1, False == 0), bu yüzden True < True + False < True da True < 1 and 1 < True olarak okunur ve False verir. Hocanın yaş koşulu age < 65 and age > 18 da aynı fikirle 18 < age < 65 diye yazılabilir.",
+          "code": "sonuc = 1 < 1 + 0 < 1\nprint(sonuc, not sonuc)\nprint(1 < 1 + 0, (1 < 1) + 0)\nprint(True < True + False < True)\nprint(True + True, True + False)\nage = 40\nprint(18 < age < 65, age < 65 and age > 18)",
+          "expectedOutput": "False True\nFalse 0\nFalse\n2 1\nTrue True"
+        }
+      ]
     },
     {
       "id": "bitwise",
@@ -1298,6 +1341,253 @@
         }
       ],
       "exampleInput": "1\n2"
+    },
+    {
+      "id": "m1-q41",
+      "type": "output",
+      "topic": "uc-tirnak",
+      "sectionId": "repl-syntax",
+      "difficulty": 1,
+      "prompt": "Hocan bazı satırları üç tırnakla, birini # ile kapattı. Çıktı ne olur?",
+      "code": "print(\"A\")\n\"\"\"\nprint(\"B\")\n\"\"\"\n#print(\"C\")\nprint(\"D\")",
+      "expectedOutput": "A\nD",
+      "options": [
+        "A / D",
+        "A / B / D",
+        "A / B / C / D",
+        "D"
+      ],
+      "optionFeedback": {
+        "A / B / D": "print(\"B\") üç tırnağın içinde: kod değil, kullanılmayan bir metnin parçası.",
+        "A / B / C / D": "Üç tırnak arasındaki satır da # ile başlayan satır da çalışmaz.",
+        "D": "İlk print bloğun dışında ve çalışır."
+      },
+      "hints": [
+        "Üç tırnak arasındaki her şey tek bir metin olur.",
+        "# ile başlayan satır yorumdur."
+      ],
+      "explanation": "Üç tırnak arası, hiçbir yere atanmamış bir metindir; içindeki print çalışmaz. # satırı da yorumdur. Yalnızca A ve D yazılır.",
+      "answer": "A / D",
+      "teacher": "ders1.py"
+    },
+    {
+      "id": "m1-q42",
+      "type": "output",
+      "topic": "tek-ifade",
+      "sectionId": "repl-syntax",
+      "difficulty": 2,
+      "prompt": "Bu kod bir .py dosyasında çalıştırılıyor. Ekranda ne görünür?",
+      "code": "status = \"Gale\"\ntype(status)\nstatus + \"!\"\nprint(status)",
+      "expectedOutput": "Gale",
+      "options": [
+        "<class 'str'> / Gale",
+        "Gale",
+        "<class 'str'> / Gale! / Gale",
+        "Gale!"
+      ],
+      "optionFeedback": {
+        "<class 'str'> / Gale! / Gale": "Bu, REPL'de satır satır yazılsaydı görünürdü; dosyada tek başına duran ifadenin sonucu yazılmaz.",
+        "Gale!": "status + \"!\" yeni bir metin üretir ama status'u değiştirmez ve sonucu bir yere atanmaz.",
+        "<class 'str'> / Gale": "type(status) tek başına bir şey yazdırmaz; print gerekir."
+      },
+      "hints": [
+        "Dosyada sonucu ekrana yazan nedir?",
+        "status + \"!\" status'u değiştirir mi?"
+      ],
+      "explanation": "Dosyada type(status) ve status + \"!\" hesaplanır ama gösterilmez; status da değişmez. Yalnızca print satırı çıktı verir.",
+      "answer": "Gale",
+      "teacher": "ders8.py"
+    },
+    {
+      "id": "m1-q43",
+      "type": "output",
+      "topic": "bolme-float",
+      "sectionId": "arithmetic",
+      "difficulty": 1,
+      "prompt": "Hocanın bölme örneği. Çıktı ne olur?",
+      "code": "bolum = 10 / 2\nprint(bolum, 7 % 3, type(bolum))",
+      "expectedOutput": "5.0 1 <class 'float'>",
+      "options": [
+        "5.0 2 <class 'float'>",
+        "5 2.333 <class 'int'>",
+        "5.0 1 <class 'float'>",
+        "5 1 <class 'int'>"
+      ],
+      "optionFeedback": {
+        "5 1 <class 'int'>": "/ tam bölünse bile float verir; tam sayı bölmesi // ile yapılır.",
+        "5.0 2 <class 'float'>": "7 % 3 bölümü değil kalanı verir: 7 = 2 x 3 + 1.",
+        "5 2.333 <class 'int'>": "% kalanı verir; / ise her zaman float'tır."
+      },
+      "hints": [
+        "/ işlecinin sonucu hangi türdedir?",
+        "% bölümü mü, kalanı mı verir?"
+      ],
+      "explanation": "/ her zaman float verir: 5.0. 7 % 3, 7'nin 3'e bölümünden kalandır: 1.",
+      "answer": "5.0 1 <class 'float'>",
+      "teacher": "ders2.py"
+    },
+    {
+      "id": "m1-q44",
+      "type": "output",
+      "topic": "artirmali-atama",
+      "sectionId": "arithmetic",
+      "difficulty": 2,
+      "prompt": "count adım adım değiştiriliyor. Son değer ne olur?",
+      "code": "count = 0\ncount += 4\ncount *= 2\ncount -= 1\nprint(count)",
+      "expectedOutput": "7",
+      "options": [
+        "8",
+        "3",
+        "5",
+        "7"
+      ],
+      "hints": [
+        "count += 4, count = count + 4 demektir.",
+        "Sırayla: 0 → 4 → 8 → ?"
+      ],
+      "explanation": "0 + 4 = 4, 4 x 2 = 8, 8 - 1 = 7.",
+      "answer": "7",
+      "teacher": "ders4.py"
+    },
+    {
+      "id": "m1-q45",
+      "type": "output",
+      "topic": "zincirleme",
+      "sectionId": "comparison-logic",
+      "difficulty": 3,
+      "prompt": "Hocanın tahtaya yazdığı satır. Çıktı ne olur?",
+      "code": "sonuc = 1 < 1 + 0 < 1\nprint(not sonuc)",
+      "expectedOutput": "True",
+      "options": [
+        "True",
+        "False",
+        "1",
+        "TypeError verir"
+      ],
+      "optionFeedback": {
+        "False": "1 < 1 + 0 < 1, 1 < 1 and 1 < 1 demektir ve False'tur; not ile True olur.",
+        "1": "not her zaman True ya da False döndürür.",
+        "TypeError verir": "Sayıları zincirleme karşılaştırmak geçerlidir."
+      },
+      "hints": [
+        "Önce + mı, < mı yapılır?",
+        "a < b < c, a < b and b < c demektir."
+      ],
+      "explanation": "Önce 1 + 0 = 1 hesaplanır. 1 < 1 < 1, 1 < 1 and 1 < 1 demektir: False. not False ise True'dur.",
+      "answer": "True",
+      "teacher": "ders8.py"
+    },
+    {
+      "id": "m1-q46",
+      "type": "output",
+      "topic": "bool-sayi",
+      "sectionId": "comparison-logic",
+      "difficulty": 3,
+      "prompt": "True ve False ile zincirleme karşılaştırma. Çıktı ne olur?",
+      "code": "print(True < True + False < True)",
+      "expectedOutput": "False",
+      "options": [
+        "TypeError verir",
+        "False",
+        "True",
+        "1"
+      ],
+      "optionFeedback": {
+        "True": "True + False = 1; 1 < True, yani 1 < 1 yanlıştır.",
+        "1": "Karşılaştırma sonucu bool'dur.",
+        "TypeError verir": "bool değerler sayı gibi toplanabilir ve karşılaştırılabilir."
+      },
+      "hints": [
+        "True ve False'un sayı değerleri nedir?",
+        "Zinciri iki karşılaştırmaya ayır: True < 1 and 1 < True."
+      ],
+      "explanation": "True + False = 1. Zincir True < 1 and 1 < True olur; True 1 olduğundan iki taraf da 1 < 1 ve False'tur.",
+      "answer": "False",
+      "teacher": "ders8.py"
+    },
+    {
+      "id": "m1-q47",
+      "type": "bug",
+      "topic": "input-parantez",
+      "sectionId": "conversion-input",
+      "difficulty": 2,
+      "prompt": "Girdi 20, True, True olduğu hâlde program False yazıyor. Hata nerede?",
+      "code": "age = int(input())\nhas_license = input() == \"True\"\nhas_car = input == \"True\"\nprint(age >= 18 and has_license and has_car)",
+      "answer": "has_car satırında input'tan sonra parantez yok; fonksiyonun kendisi \"True\" metniyle karşılaştırılıyor ve sonuç hep False",
+      "options": [
+        "int(input()) yaşı metne çeviriyor",
+        "and yerine or kullanılmalı",
+        "has_car satırında input'tan sonra parantez yok; fonksiyonun kendisi \"True\" metniyle karşılaştırılıyor ve sonuç hep False",
+        "input() == \"True\" yerine bool(input()) yazılmalı"
+      ],
+      "optionFeedback": {
+        "input() == \"True\" yerine bool(input()) yazılmalı": "bool(\"False\") bile True'dur; boş olmayan her metin True sayılır. == \"True\" karşılaştırması doğru yöntem.",
+        "int(input()) yaşı metne çeviriyor": "int() metni tam sayıya çevirir; yaş doğru okunuyor.",
+        "and yerine or kullanılmalı": "Üç koşulun da sağlanması gerekiyor; sorun bir koşulun hiç okunmaması."
+      },
+      "hints": [
+        "Üç satırdaki input yazımlarını karşılaştır.",
+        "input ile input() aynı şey mi?"
+      ],
+      "explanation": "input() fonksiyonu çağırır ve bir satır okur; parantezsiz input ise fonksiyonun kendisidir ve hiçbir zaman \"True\" metnine eşit olmaz. Üçüncü girdi hiç okunmaz ve has_car hep False kalır.",
+      "teacher": "ders4.py"
+    },
+    {
+      "id": "m1-q48",
+      "type": "code",
+      "topic": "input-parantez",
+      "sectionId": "conversion-input",
+      "difficulty": 2,
+      "prompt": "Program yaşı ve iki evet/hayır cevabını (E ya da H) okur; 18 yaş ve üstü, ehliyeti ve arabası olan için 'can buy', diğerleri için 'can't buy' yazmalı. Ama her durumda 'can't buy' yazıyor. Düzelt.",
+      "starterCode": "age = int(input())\nhas_license = input() == \"E\"\nhas_car = input == \"E\"\nstatus = \"can buy\" if age >= 18 and has_license and has_car else \"can't buy\"\nprint(status)",
+      "answer": "age = int(input())\nhas_license = input() == \"E\"\nhas_car = input() == \"E\"\nstatus = \"can buy\" if age >= 18 and has_license and has_car else \"can't buy\"\nprint(status)",
+      "exampleInput": "20\nE\nE",
+      "expectedOutput": "can buy",
+      "tests": [
+        {
+          "label": "Hepsi uygun",
+          "stdin": "20\nE\nE",
+          "expectedOutput": "can buy"
+        },
+        {
+          "label": "Yaş küçük",
+          "stdin": "17\nE\nE",
+          "expectedOutput": "can't buy"
+        },
+        {
+          "label": "Araba yok",
+          "stdin": "30\nE\nH",
+          "expectedOutput": "can't buy"
+        }
+      ],
+      "hints": [
+        "Her input satırının sonunda parantez var mı?",
+        "has_car = input() == \"E\""
+      ],
+      "explanation": "Parantezsiz input bir fonksiyon nesnesidir ve \"E\" ile hiç eşit olmaz. input() ile çağırınca üçüncü satır okunur.",
+      "solutionCode": "age = int(input())\nhas_license = input() == \"E\"\nhas_car = input() == \"E\"\nstatus = \"can buy\" if age >= 18 and has_license and has_car else \"can't buy\"\nprint(status)",
+      "teacher": "ders4.py"
+    },
+    {
+      "id": "m1-q49",
+      "type": "fill",
+      "topic": "zincirleme",
+      "sectionId": "comparison-logic",
+      "difficulty": 1,
+      "prompt": "Hocanın age < 65 and age > 18 koşulunu zincirleme yazımla tamamla.",
+      "code": "age = 40\nprint(18 < age ___ 65)",
+      "answer": "<",
+      "expectedOutput": "True",
+      "hints": [
+        "Zincir soldan sağa küçükten büyüğe okunur.",
+        "18 < age ve age ... 65"
+      ],
+      "explanation": "18 < age < 65, age > 18 and age < 65 ile aynıdır ve daha kolay okunur.",
+      "acceptedAnswers": [
+        "<"
+      ],
+      "solutionCode": "age = 40\nprint(18 < age < 65)",
+      "teacher": "ders4.py"
     }
   ]
 }
