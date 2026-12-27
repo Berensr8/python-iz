@@ -175,6 +175,25 @@ for (const module of modules) {
   }
 }
 
+// Ders kaynakları (content/resources): her çalıştırılabilir kod ve düzeltmesi tarayıcıdaki Python'da aynı çıktıyı vermeli.
+const resourceDir = path.join(root, "content/resources");
+const resourceIndex = JSON.parse(await readFile(path.join(resourceDir, "index.json"), "utf8"));
+for (const entry of resourceIndex) {
+  const resource = JSON.parse(await readFile(path.join(resourceDir, `${entry.id}.json`), "utf8"));
+  const cards = resource.parts.flatMap(part => part.cards);
+  if (resource.id !== entry.id || cards.length !== entry.cards) failures.push(`Kaynak ${entry.id}: dizin kaydı (kimlik/kart sayısı) dosyayla uyuşmuyor.`);
+  if (new Set(cards.map(card => card.id)).size !== cards.length) failures.push(`Kaynak ${entry.id}: yinelenen kart kimliği.`);
+  for (const card of cards) {
+    const label = `Kaynak ${entry.id} ${card.id}`;
+    if (!card.title || !card.slides) failures.push(`${label}: başlık ya da slayt numarası eksik.`);
+    if (!card.code && !card.fixCode && !card.table && !card.questions) failures.push(`${label}: içerik yok.`);
+    if (card.code) await verifyCode(`${label} kod`, card.code, card.output);
+    if (card.fixCode) await verifyCode(`${label} düzeltme`, card.fixCode, card.fixOutput);
+    if (card.check && (!card.check.options.includes(card.check.answer) || new Set(card.check.options).size !== card.check.options.length || !card.check.explanation)) failures.push(`${label}: kontrol sorusu geçersiz.`);
+    for (const item of card.questions ?? []) if (!item.q || !item.a) failures.push(`${label}: cevapsız soru.`);
+  }
+}
+
 if (failures.length) {
   console.error(`\n${failures.length} doğrulama hatası:\n- ${failures.join("\n- ")}`);
   process.exitCode = 1;

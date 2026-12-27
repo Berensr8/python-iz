@@ -127,3 +127,26 @@ export type QuizSession = {
   completedAt: number | null; finishReason: "submitted" | "timeout" | null;
 };
 
+
+/** A study area for one of the student's course resources (content/resources/<id>.json). */
+export type ResourceCard = {
+  id: string; slides: string; title: string; tag?: string;
+  summary?: string; requirement?: string; bullets?: string[];
+  table?: { head: string[]; rows: string[][] };
+  /** The code as given in the source, runnable, with its output. */
+  code?: string; output?: string;
+  questions?: { q: string; a: string }[];
+  /** A repaired version with its tests, runnable. */
+  fixCode?: string; fixOutput?: string;
+  /** Read-only code for local Python (e.g. a library the browser lacks). */
+  localCode?: string;
+  check?: { prompt: string; options: string[]; answer: string; explanation: string };
+  /** Where running the code disagrees with the source. */
+  caution?: string;
+  takeaway?: string;
+};
+export type StudyResource = {
+  id: string; title: string; subtitle: string; source: string; intro: string;
+  parts: { id: string; title: string; summary: string; cards: ResourceCard[] }[];
+};
+export type ResourceSummary = { id: string; title: string; subtitle: string; cards: number };

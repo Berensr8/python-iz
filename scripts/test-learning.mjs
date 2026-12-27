@@ -315,6 +315,23 @@ check("Hocanın soruları kaynak dosyasını taşır, pratikte yer alır; notlar
   const reloaded = parseProgress(JSON.parse(JSON.stringify({ ...defaultProgress, activeQuiz: createQuiz("hoca", 1, "practice", [teacherQuestion], false) })));
   assert.equal(reloaded.activeQuiz?.questions[0].teacher, teacherQuestion.teacher);
 });
+// Ders kaynakları (scripts/content-builders/build_resource_mantik.py): düzeltmeler bütün testleri geçer, hatalı kod farklı davranır.
+{
+  const resourceIndex = JSON.parse(await readFile(new URL("../content/resources/index.json", import.meta.url), "utf8"));
+  for (const entry of resourceIndex) {
+    const resource = JSON.parse(await readFile(new URL(`../content/resources/${entry.id}.json`, import.meta.url), "utf8"));
+    check(`Kaynak ${entry.id}: düzeltilmiş kodların testleri geçer, kaynaktaki kod farklı sonuç verir`, () => {
+      const cards = resource.parts.flatMap(part => part.cards);
+      assert.equal(cards.length, entry.cards);
+      for (const card of cards) {
+        if (card.fixOutput) assert.ok(!card.fixOutput.includes("✗"), `${card.id}: düzeltmede kalan test`);
+        if (card.output && card.fixOutput) assert.notEqual(card.output, card.fixOutput, card.id);
+        if (card.check) assert.ok(card.check.options.includes(card.check.answer), card.id);
+      }
+      assert.ok(cards.filter(card => card.questions?.length).length >= 15, "hocanın soruları cevaplanmalı");
+    });
+  }
+}
 check("Terminal renk kodları çıktıda terminal gibi çözülür", () => {
   const segments = parseAnsi("\x1b[1;34mBaşlayalım\x1b[0m son");
   assert.deepEqual(segments.map(segment => [segment.text, segment.bold, segment.color !== null]), [["Başlayalım", true, true], [" son", false, false]]);
