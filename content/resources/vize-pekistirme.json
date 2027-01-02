@@ -1,0 +1,1075 @@
+{
+  "id": "vize-pekistirme",
+  "title": "Vize pekiştirme",
+  "subtitle": "Koşullar, metinler, listeler, döngüler, fonksiyonlar ve derste verilen uygulamalar",
+  "source": "Kaynaklar: Kodlar.pdf, Koşullar uygulama kâğıdı (Matrix sorusu dahil), String haftası görevi, 1 Aralık kampüs radyosu uygulaması, TF-IDF görevi ve merged.pdf (Mantık Akışları).",
+  "intro": "Üç adımda çalış: önce '1 · Hatırla' kartlarıyla kuralları gözden geçir, sonra '2 · Çıktı tahmini' ile kodu kafanda çalıştırmayı dene, en son '3 · Kendin yaz' görevlerini ipucusuz çözmeye çalış. Yazma görevlerindeki testler farklı girdiler kullanır.",
+  "sourceLabel": "",
+  "parts": [
+    {
+      "id": "hatirla",
+      "title": "1 · Hatırla: kaynaklardaki önemli noktalar",
+      "summary": "Her kartta o konunun sınavda karşına çıkacak kuralları, kısa bir çalıştırılabilir örnek ve sık yapılan hatalar var. Örneği çalıştırmadan önce çıktıyı tahmin et.",
+      "cards": [
+        {
+          "id": "kosullar",
+          "slides": "Koşullar 1–5 · Kodlar 12–13",
+          "title": "Koşullar: if, elif, else",
+          "tag": "Koşul",
+          "bullets": [
+            "if koşulu True ise bloğu çalışır; değilse sıradaki elif denenir; hiçbiri tutmazsa else çalışır. İlk doğru koşulun bloğu çalışır, gerisine bakılmaz.",
+            "Blok, 4 boşluk girintiyle belirlenir. Girintisiz satır bloğun dışındadır ve her durumda çalışır (gökyüzü sorusundaki imza gibi).",
+            "= atama, == karşılaştırma. Karşılaştırmanın sonucu True ya da False'tur.",
+            "Sınır değerlere dikkat: yas >= 18 için 18 dahildir, yas > 18 için değildir.",
+            "input() her zaman metin döndürür; sayıyla karşılaştırmadan önce int() ya da float() ile çevir. Metin karşılaştırması büyük/küçük harfe duyarlıdır: \"print\" ile \"Print\" eşit değildir.",
+            "İç içe if: içteki koşul yalnızca dıştaki doğruysa denenir (Kodlar 12)."
+          ],
+          "code": "yas = 18\nif yas >= 18:\n    print(\"18 ve üstü\")      # 18 dahil\nelse:\n    print(\"18'den küçük\")\n\nsayi = 0\nif sayi > 0:\n    print(\"pozitif\")\nelif sayi < 0:\n    print(\"negatif\")\nelse:\n    print(\"sıfır\")\n\ncevap = \"Print\"\nprint(cevap == \"print\", cevap.lower() == \"print\")\nprint(\"imza: her durumda çalışır\")",
+          "takeaway": "Bir koşul zincirini okurken hangi dalın çalışacağını sırayla dene: ilk True olan kazanır.",
+          "output": "18 ve üstü\nsıfır\nFalse True\nimza: her durumda çalışır"
+        },
+        {
+          "id": "mantik",
+          "slides": "Koşullar · Kodlar 14, 15, 17 · Matrix",
+          "title": "Mantık: and, or, not, öncelik ve bool()",
+          "tag": "Mantık",
+          "bullets": [
+            "and: ikisi de True olmalı. or: en az biri True yeter. not: tersine çevirir.",
+            "Öncelik: önce karşılaştırmalar (<, ==, != ...), sonra not, sonra and, en son or. a or b and c, a or (b and c) demektir.",
+            "De Morgan: not (a and b) = (not a) or (not b); not (a or b) = (not a) and (not b).",
+            "\"5\" == 5 False'tur: biri metin, biri sayı. Matrix sorusundaki anahtar == 1 satırı bu yüzden False verir.",
+            "bool() boş olmayan her metne True der: bool(\"False\") ve bool(\"0\") True'dur, yalnızca bool(\"\") False'tur. 0, 0.0, boş liste ve None da False sayılır."
+          ],
+          "code": "x = 7\nprint(x > 5 and x < 10 or x == 0)    # (x>5 and x<10) or x==0\nprint(not x < 3 and x != 7)          # (not (x<3)) and (x != 7)\na, b = True, False\nprint(not (a and b) == ((not a) or (not b)))\nprint(bool(\"False\"), bool(\"\"), bool(\"0\"), bool(0), bool([]))\nprint(\"5\" == 5, int(\"5\") == 5)",
+          "takeaway": "Karmaşık bir koşulu okurken önce parantezleri kendin yerleştir: karşılaştırmalar → not → and → or.",
+          "output": "True\nFalse\nTrue\nTrue False True False False\nFalse True"
+        },
+        {
+          "id": "print",
+          "slides": "Matrix · Kodlar 12",
+          "title": "print: sep, end ve f-string",
+          "tag": "Çıktı",
+          "bullets": [
+            "print(a, b, c) değerlerin arasına varsayılan olarak bir boşluk koyar; sep= bunu değiştirir: sep=\"\" hiç boşluk koymaz, sep=\"::\" araya :: koyar.",
+            "print her çağrının sonunda satır atlar; end=\"\" satır atlamayı engeller, sonraki print aynı satıra yazar.",
+            "f-string: f\"{age}:{status}\" süslü parantezlerin içindeki değeri metne koyar."
+          ],
+          "code": "print(\"MATRIX\", \"KAPI\", sep=\"::\")\nprint(True, False, sep=\" -> \")\nprint(\"1\", \"0\", \"1\", sep=\"\")\nprint(\"0\", end=\"\")\nprint(\"1\", end=\"\")\nprint(\"0\")\nage, status = 20, \"license\"\nprint(f\"{age}:{status}\")",
+          "takeaway": "end=\"\" kullanılan satırlardan sonra gelen ilk normal print, aynı satırı tamamlar.",
+          "output": "MATRIX::KAPI\nTrue -> False\n101\n010\n20:license"
+        },
+        {
+          "id": "sayilar",
+          "slides": "Kodlar 11, 16 · Koşullar 2, 6",
+          "title": "Sayılar, dönüşümler ve kısayol operatörleri",
+          "tag": "Sayı",
+          "bullets": [
+            "/ her zaman float verir (10 / 2 = 5.0), // tam bölme yapar, % kalanı verir. n % 2 == 0 çift sayı testidir.",
+            "a += 3, a = a + 3 demektir; %=, *=, -= aynı mantıkla çalışır.",
+            "Metin ile * tekrar eder: \"5\" * 2 = \"55\", ama int(\"5\") * 2 = 10. \"*\" + \"*\" birleştirir.",
+            "int() tam sayıya, float() ondalıklı sayıya, str() metne çevirir."
+          ],
+          "code": "a = 10\na %= 4      # 2\na += 3      # 5\na *= 2      # 10\nprint(a)\nprint(7 // 2, 7 % 2, 7 / 2)\nraw = \"5\"\nprint(raw * 2, int(raw) * 2)\nprint(\"*\" + \"*\" == \"**\", \"*\" * 3 == \"***\")",
+          "takeaway": "Bir değişkenin türünü hep aklında tut: aynı * işareti metinde tekrar, sayıda çarpma yapar.",
+          "output": "10\n3 1 3.5\n55 10\nTrue True"
+        },
+        {
+          "id": "metinler",
+          "slides": "String görevi · Kodlar 03",
+          "title": "Metinler: tırnaklar, indeks, len, in, split ve join",
+          "tag": "Metin",
+          "bullets": [
+            "Tek ya da çift tırnak kullanılabilir. İçinde çift tırnak olan metni tek tırnakla yaz: 'Koordinatör: \"Yerler sınırlıdır.\"'",
+            "Üç tırnak (\"\"\" ya da ''') birden çok satırlı metin yazar; satır sonları (\\n) da karakter sayılır.",
+            "metin[0] ilk, metin[-1] son karakter. len() karakter sayısını verir (boşluk dahil).",
+            "\"PYTHON26\" in duyuru parça arar; not in tersini sorar. Büyük/küçük harfe duyarlıdır.",
+            "for harf in metin: her karakteri sırayla verir.",
+            "split() metni boşluklardan listeye böler; \"-\".join(liste) listeyi aralarına - koyarak birleştirir."
+          ],
+          "code": "etkinlik = \"Python Atölyesi\"\nprint(etkinlik[0], etkinlik[-1], len(etkinlik))\nslogan = \"\"\"Merak et.\nKodla.\"\"\"\nprint(len(slogan))\nprint(\"Atölye\" in etkinlik, \"iptal\" not in etkinlik)\nwords = \"AI changes code\".split()\nprint(words, \"-\".join(words[::-1]))\nfor harf in \"PY\":\n    print(harf)",
+          "takeaway": "split metni listeye, join listeyi metne çevirir; ikisi birbirinin tersidir.",
+          "output": "P i 15\n16\nTrue True\n['AI', 'changes', 'code'] code-changes-AI\nP\nY"
+        },
+        {
+          "id": "listeler",
+          "slides": "Kodlar 01, 02, 05, 06 · Radyo 2",
+          "title": "Listeler, dilimleme ve demetler",
+          "tag": "Liste",
+          "bullets": [
+            "a + b iki listeyi birleştirir, c * 2 listeyi iki kez tekrarlar, 2 in c eleman arar.",
+            "Dilim [başla:bitir:adım]: bitir dahil değildir. [1:8:2] → 1, 3, 5, 7. [-3:] son üç eleman. [::-1] ters çevirir. [::-3] sondan başlayıp üçer atlar.",
+            "append sona ekler, pop(i) i. elemanı çıkarıp döndürür (pop() son elemanı), sort() yerinde sıralar, reverse() yerinde ters çevirir, clear() boşaltır. Bu metotlar listeyi değiştirir ve None döndürür.",
+            "Liste değiştirilebilir: vals[1] = 5. Demet (tuple) değiştirilemez ama indekslenebilir: coords[0].",
+            "for kod, dakika in [(\"H\", 3), (\"M\", 4)]: her demeti iki değişkene açar."
+          ],
+          "code": "c = [1, 2, 3] + [4, 5]\nprint(2 in c, c * 2)\nnumbers = list(range(10))\nprint(numbers[1:8:2], numbers[-3:], numbers[::-3])\nx = [3, 1, 4]\nx.append(2)\ny = x.pop(1)\nx.sort()\nprint(y, x)\nkuyruk = [\"H\", \"M\", \"K\"]\nprint(kuyruk.pop(0), kuyruk, kuyruk[-2:])\nfor kod, dakika in [(\"H\", 3), (\"M\", 4)]:\n    print(kod, dakika)",
+          "takeaway": "pop(1) değerine göre değil konumuna göre çıkarır: [3, 1, 4, 2] listesinde 1. konumdaki 1'i.",
+          "output": "True [1, 2, 3, 4, 5, 1, 2, 3, 4, 5]\n[1, 3, 5, 7] [7, 8, 9] [9, 6, 3, 0]\n1 [2, 3, 4]\nH ['M', 'K'] ['M', 'K']\nH 3\nM 4"
+        },
+        {
+          "id": "donguler",
+          "slides": "Kodlar 04, 08–10, 18–20 · Radyo 1",
+          "title": "Döngüler: for, range, enumerate, while, break, continue",
+          "tag": "Döngü",
+          "bullets": [
+            "range(2, 10) 2'den 9'a kadar üretir (10 dahil değil). range(3) → 0, 1, 2.",
+            "enumerate(liste) her adımda (indeks, eleman) verir; indeks 0'dan başlar. Dilimle birlikte kullanınca indeks dilimin kendi sırasıdır (Kodlar 18).",
+            "continue o turun kalanını atlar ve sıradaki tura geçer; break döngüden tamamen çıkar.",
+            "while koşul doğru olduğu sürece döner; koşulu değiştiren bir satır yoksa sonsuza gider.",
+            "Biriktirici (accumulator): döngüden önce toplam = 0, döngüde toplam += ..., döngüden sonra yazdır.",
+            "İç içe döngüde iç döngü, dış döngünün her turunda baştan sona çalışır."
+          ],
+          "code": "result = []\nfor i in range(2, 10):\n    if i == 5:\n        continue\n    if i == 8:\n        break\n    result.append(i)\nprint(result)\nfor i, n in enumerate([10, 20, 30][1:]):\n    print(i, n)\npower, steps = 1, 0\nwhile power <= 27:\n    power *= 2\n    steps += 1\nprint(power, steps)",
+          "takeaway": "Döngülü bir çıktıyı tahmin ederken her tur için bir satır yaz: değişkenlerin o turdaki değerleri.",
+          "output": "[2, 3, 4, 6, 7]\n0 20\n1 30\n32 5"
+        },
+        {
+          "id": "fonksiyonlar",
+          "slides": "Kodlar 07 · Radyo 3",
+          "title": "Fonksiyonlar: def, return, varsayılan argüman",
+          "tag": "Fonksiyon",
+          "bullets": [
+            "return değeri çağırana geri verir ve fonksiyonu bitirir; print yalnızca ekrana yazar. print eden ama return etmeyen fonksiyon None döndürür.",
+            "Varsayılan argüman: def greet(name, greeting=\"Hello\") çağrıda ikinci değer verilmezse \"Hello\" kullanılır.",
+            "Arama fonksiyonlarında 'bulunamadı' sonucu (return None) döngünün DIŞINDA olmalı; döngünün içinde olursa ilk eleman eşleşmediğinde hemen None döner (radyo uygulaması, 3. adım).",
+            "Bir fonksiyon birden çok değeri demet olarak döndürebilir: return secilen, kalan."
+          ],
+          "code": "def greet(name, greeting=\"Hello\"):\n    return f\"{greeting}, {name}!\"\n\nprint(greet(\"Ada\"))\nprint(greet(\"Linus\", \"Hi\"))\n\narsiv = [(\"J\", 1), (\"H\", 3), (\"B\", 5)]\n\ndef sure_bul_hatali(kod):\n    for kayit_kodu, dakika in arsiv:\n        if kayit_kodu == kod:\n            return dakika\n        return None          # döngünün içinde: yalnızca ilk kayda bakar\n\ndef sure_bul(kod):\n    for kayit_kodu, dakika in arsiv:\n        if kayit_kodu == kod:\n            return dakika\n    return None              # bütün arşiv tarandıktan sonra\n\nprint(sure_bul_hatali(\"B\"), sure_bul(\"B\"), sure_bul(\"X\"))",
+          "takeaway": "Bir return satırının girintisi, fonksiyonun ne zaman biteceğini belirler.",
+          "output": "Hello, Ada!\nHi, Linus!\nNone 5 None"
+        },
+        {
+          "id": "mantik-akislari",
+          "slides": "merged.pdf",
+          "title": "Mantık Akışları'ndan hatırlanacaklar",
+          "tag": "Akıl yürütme",
+          "summary": "merged.pdf 'Ders kaynakları' altında 'Mantık Akışları' olarak ayrıntılı duruyor. Sınav için özü:",
+          "bullets": [
+            "Önce sözleşmeyi (ne girer, ne çıkar, sınırlarda ne olur) yaz, sonra kodu değerlendir.",
+            "Kodu bozacak en kısa girdiyi (counterexample) ara: boş liste, tek eleman, eşitlik, sınır değeri.",
+            "Sayaçların neyi saydığını bir cümleyle söyle; sıfırlanması gereken anı kontrol et.",
+            "and/or önceliğini ve De Morgan'ı doğruluk tablosuyla doğrula.",
+            "Dolaşırken listeyi değiştirme; yeni liste oluştur."
+          ],
+          "takeaway": "Bir kodun 'çalışması' yetmez; hangi girdide yanlış verdiğini arayan sensin."
+        }
+      ]
+    },
+    {
+      "id": "tahmin",
+      "title": "2 · Çıktı tahmini",
+      "summary": "Kodlar.pdf'teki 20 örnek ve uygulama kâğıtlarındaki izleme soruları. Önce kâğıt üzerinde her satırı izle ve seçimini yap; doğru seçince adım adım çözüm açılır, yanlışta istersen açabilirsin.",
+      "cards": [
+        {
+          "id": "tahmin-listeler",
+          "slides": "Kodlar 01–03, 05, 06",
+          "title": "Listeler ve dilimleme",
+          "tag": "Tahmin",
+          "checks": [
+            {
+              "prompt": "Listede arama, birleştirme ve tekrar. Çıktı ne olur?",
+              "code": "a = [1, 2, 3]\nb = [4, 5]\nc = a + b\nprint(2 in c)\nprint(c * 2)",
+              "options": [
+                "True\n[1, 2, 3, 4, 5, 1, 2, 3, 4, 5]",
+                "True\n[2, 4, 6, 8, 10]",
+                "2\n[1, 2, 3, 4, 5, 1, 2, 3, 4, 5]",
+                "True\n[[1, 2, 3, 4, 5], [1, 2, 3, 4, 5]]"
+              ],
+              "answer": "True\n[1, 2, 3, 4, 5, 1, 2, 3, 4, 5]",
+              "explanation": "Listede * elemanları çarpmaz, listeyi tekrarlar.",
+              "steps": [
+                "c = a + b → [1, 2, 3, 4, 5]",
+                "2 in c → True",
+                "c * 2 → liste iki kez art arda: [1, 2, 3, 4, 5, 1, 2, 3, 4, 5]"
+              ]
+            },
+            {
+              "prompt": "Adımlı dilimleme. Çıktı ne olur?",
+              "code": "numbers = list(range(10))\nprint(numbers[1:8:2])\nprint(numbers[-3:])\nprint(numbers[::-3])",
+              "options": [
+                "[1, 3, 5, 7]\n[7, 8, 9]\n[9, 6, 3]",
+                "[1, 3, 5, 7]\n[7, 8, 9]\n[9, 6, 3, 0]",
+                "[1, 3, 5, 7, 9]\n[7, 8, 9]\n[9, 6, 3, 0]",
+                "[1, 3, 5, 7]\n[8, 9]\n[9, 6, 3, 0]"
+              ],
+              "answer": "[1, 3, 5, 7]\n[7, 8, 9]\n[9, 6, 3, 0]",
+              "explanation": "Bitiş indeksi dahil değildir; negatif adım sondan başlar.",
+              "steps": [
+                "numbers = [0, 1, ..., 9]",
+                "[1:8:2] → 1'den başla, 8'e gelmeden ikişer: 1, 3, 5, 7",
+                "[-3:] → son üç: 7, 8, 9",
+                "[::-3] → sondan (9) başla, üçer geri: 9, 6, 3, 0"
+              ]
+            },
+            {
+              "prompt": "split, join ve ters dilim. Çıktı ne olur?",
+              "code": "text = \"AI changes code\"\nwords = text.split()\nprint(len(words))\nprint(\"-\".join(words[::-1]))",
+              "options": [
+                "3\nedoc-segnahc-IA",
+                "3\nAI-changes-code",
+                "3\ncode-changes-AI",
+                "15\ncode-changes-AI"
+              ],
+              "answer": "3\ncode-changes-AI",
+              "explanation": "split sonrası len kelime sayar; [::-1] listeyi ters çevirir, kelimelerin harflerini değil.",
+              "steps": [
+                "split → ['AI', 'changes', 'code']",
+                "len(words) → 3 (kelime sayısı, karakter değil)",
+                "words[::-1] → ['code', 'changes', 'AI']",
+                "'-'.join → code-changes-AI"
+              ]
+            },
+            {
+              "prompt": "append, pop ve sort. Çıktı ne olur?",
+              "code": "x = [3, 1, 4]\nx.append(2)\ny = x.pop(1)\nx.sort()\nprint(y, x)",
+              "options": [
+                "4 [1, 2, 3]",
+                "1 [1, 2, 3, 4]",
+                "3 [1, 2, 4]",
+                "1 [2, 3, 4]"
+              ],
+              "answer": "1 [2, 3, 4]",
+              "explanation": "pop(1) değeri 1 olan elemanı değil, 1. konumdakini çıkarır.",
+              "steps": [
+                "append(2) → [3, 1, 4, 2]",
+                "pop(1) → 1. konumdaki değer 1 çıkar: y = 1, x = [3, 4, 2]",
+                "sort() → [2, 3, 4]"
+              ]
+            },
+            {
+              "prompt": "Demet ve indeks ile liste değiştirme. Çıktı ne olur?",
+              "code": "coords = (4, 5)\nvals = [1, 2, 3]\nvals[coords[0] - 3] = coords[1]\nprint(vals)",
+              "options": [
+                "[1, 5, 3]",
+                "[1, 2, 5]",
+                "[5, 2, 3]",
+                "TypeError"
+              ],
+              "answer": "[1, 5, 3]",
+              "explanation": "Demet değiştirilmiyor, yalnızca okunuyor; değişen liste.",
+              "steps": [
+                "coords[0] - 3 → 4 - 3 = 1",
+                "coords[1] → 5",
+                "vals[1] = 5 → [1, 5, 3]"
+              ]
+            }
+          ],
+          "takeaway": "Dilimlerde önce başlangıcı, sonra adımı, en son 'bitiş dahil değil' kuralını uygula."
+        },
+        {
+          "id": "tahmin-donguler",
+          "slides": "Kodlar 04, 08–10, 18–20",
+          "title": "Döngüler",
+          "tag": "Tahmin",
+          "checks": [
+            {
+              "prompt": "enumerate ile indeks ve öğe. Çıktı ne olur?",
+              "code": "fruits = [\"apple\", \"banana\", \"orange\"]\ntotal = 0\nfor i, fruit in enumerate(fruits):\n    total += i * len(fruit)\nprint(total)",
+              "options": [
+                "6",
+                "18",
+                "17",
+                "30"
+              ],
+              "answer": "18",
+              "explanation": "enumerate indeksi 0'dan başlar; ilk elemanın katkısı 0'dır.",
+              "steps": [
+                "i=0 → 0 × 5 = 0 → total = 0",
+                "i=1 → 1 × 6 = 6 → total = 6",
+                "i=2 → 2 × 6 = 12 → total = 18"
+              ]
+            },
+            {
+              "prompt": "İç içe döngüler. Çıktı ne olur?",
+              "code": "s = 0\nfor x in range(2):\n    for y in range(3):\n        s += x + y\nprint(s)",
+              "options": [
+                "3",
+                "15",
+                "9",
+                "6"
+              ],
+              "answer": "9",
+              "explanation": "İç döngü, dış döngünün her turunda baştan çalışır: 2 × 3 = 6 tur.",
+              "steps": [
+                "x=0: y = 0, 1, 2 → +0, +1, +2 → s = 3",
+                "x=1, y=0 → +1 → s = 4",
+                "x=1, y=1 → +2 → s = 6",
+                "x=1, y=2 → +3 → s = 9"
+              ]
+            },
+            {
+              "prompt": "continue ve break. Çıktı ne olur?",
+              "code": "result = []\nfor i in range(2, 10):\n    if i == 5:\n        continue\n    if i == 8:\n        break\n    result.append(i)\nprint(result)",
+              "options": [
+                "[2, 3, 4, 6, 7, 8]",
+                "[2, 3, 4]",
+                "[2, 3, 4, 6, 7, 9]",
+                "[2, 3, 4, 6, 7]"
+              ],
+              "answer": "[2, 3, 4, 6, 7]",
+              "explanation": "continue yalnızca o turu atlar, break döngüyü bitirir.",
+              "steps": [
+                "2, 3, 4 → eklenir",
+                "i = 5 → continue: append atlanır",
+                "6, 7 → eklenir",
+                "i = 8 → break: döngü biter, 8 eklenmez"
+              ]
+            },
+            {
+              "prompt": "while ile güç büyütme. Çıktı ne olur?",
+              "code": "number = 27\npower = 1\nsteps = 0\nwhile power <= number:\n    power *= 2\n    steps += 1\nprint(power, steps)",
+              "options": [
+                "32 5",
+                "16 4",
+                "27 5",
+                "32 6"
+              ],
+              "answer": "32 5",
+              "explanation": "Koşul turun başında denetlenir; son tur power'ı 27'nin üstüne çıkarır.",
+              "steps": [
+                "1 → 2, steps = 1",
+                "2 → 4, steps = 2",
+                "4 → 8, steps = 3",
+                "8 → 16, steps = 4",
+                "16 → 32, steps = 5; 32 <= 27 yanlış, döngü biter"
+              ]
+            },
+            {
+              "prompt": "Dilim, enumerate ve koşul. Çıktı ne olur?",
+              "code": "nums = [1, 2, 3, 4, 5, 6]\nout = []\nfor i, n in enumerate(nums[1::2]):\n    if n % 2 == 0 and i < 2:\n        out.append(n + i)\nprint(out)",
+              "options": [
+                "[2, 5, 8]",
+                "[2, 5]",
+                "[2, 4]",
+                "[3, 6]"
+              ],
+              "answer": "[2, 5]",
+              "explanation": "enumerate, dilimin kendi sırasını sayar: i, nums içindeki konum değil.",
+              "steps": [
+                "nums[1::2] → [2, 4, 6]",
+                "i=0, n=2 → 2 + 0 = 2 eklenir",
+                "i=1, n=4 → 4 + 1 = 5 eklenir",
+                "i=2, n=6 → i < 2 yanlış, eklenmez"
+              ]
+            },
+            {
+              "prompt": "Liste üzerinde karar akışı. Çıktı ne olur?",
+              "code": "data = [3, 6, 1, 8, 4, 9]\nacc = 0\nfor i, x in enumerate(data):\n    if i % 2 == 0 and x < 5:\n        acc += x\n    elif x > 7:\n        acc -= x\nprint(acc)",
+              "options": [
+                "-17",
+                "0",
+                "-9",
+                "8"
+              ],
+              "answer": "-9",
+              "explanation": "elif yalnızca if yanlışsa denenir.",
+              "steps": [
+                "i0, x3 → çift indeks ve < 5 → acc = 3",
+                "i1, x6 → iki koşul da yanlış",
+                "i2, x1 → acc = 4",
+                "i3, x8 → elif: acc = -4",
+                "i4, x4 → acc = 0",
+                "i5, x9 → elif: acc = -9"
+              ]
+            },
+            {
+              "prompt": "Final: hepsi birlikte. Çıktı ne olur?",
+              "code": "values = [2, 5, 8, 3, 6]\nresult = []\nfor i, v in enumerate(values):\n    if i == 3:\n        continue\n    if v % 2 == 0:\n        result.append(v // 2)\n    elif v > 4:\n        result.append(v + i)\nprint(result[::-1])",
+              "options": [
+                "[1, 6, 4, 3]",
+                "[1, 4, 6, 3]",
+                "[3, 4, 3, 6, 1]",
+                "[3, 4, 6, 1]"
+              ],
+              "answer": "[3, 4, 6, 1]",
+              "explanation": "Son satırdaki [::-1] listeyi ters çevirir.",
+              "steps": [
+                "i0, v2 → çift → 2 // 2 = 1",
+                "i1, v5 → tek ve > 4 → 5 + 1 = 6",
+                "i2, v8 → 4",
+                "i3 → continue",
+                "i4, v6 → 3",
+                "result = [1, 6, 4, 3] → ters: [3, 4, 6, 1]"
+              ]
+            }
+          ],
+          "takeaway": "Her tur için i, değer ve biriktiricinin yeni değerini bir satıra yazmak, tahmin hatalarının çoğunu önler."
+        },
+        {
+          "id": "tahmin-kosullar",
+          "slides": "Kodlar 07, 11–17 · Koşullar 6–8",
+          "title": "Fonksiyon, koşullar, mantık ve türler",
+          "tag": "Tahmin",
+          "checks": [
+            {
+              "prompt": "Varsayılan argüman ve return. Çıktı ne olur?",
+              "code": "def greet(name, greeting=\"Hello\"):\n    return f\"{greeting}, {name}!\"\n\nprint(greet(\"Ada\"))\nprint(greet(\"Linus\", \"Hi\"))",
+              "options": [
+                "Hello, Ada!\nHi, Linus!",
+                "Hello, Ada!\nHello, Linus!",
+                "Ada, Hello!\nLinus, Hi!",
+                "Hello, Ada!\nHi, Linus, Hi!"
+              ],
+              "answer": "Hello, Ada!\nHi, Linus!",
+              "explanation": "Çağrıda değer verilen parametre varsayılanı ezer.",
+              "steps": [
+                "greet(\"Ada\") → greeting verilmedi, varsayılan \"Hello\" kullanılır",
+                "return → \"Hello, Ada!\"",
+                "greet(\"Linus\", \"Hi\") → greeting = \"Hi\" → \"Hi, Linus!\""
+              ]
+            },
+            {
+              "prompt": "Metin mi sayı mı? Çıktı ne olur?",
+              "code": "raw = \"5\"\nn = int(raw)\nprint(raw * 2)\nprint(n * 2)",
+              "options": [
+                "10\n55",
+                "55\n10",
+                "10\n10",
+                "55\n55"
+              ],
+              "answer": "55\n10",
+              "explanation": "Metinde * tekrar, sayıda çarpma yapar.",
+              "steps": [
+                "raw * 2 → '5' iki kez → 55",
+                "int(raw) → 5",
+                "n * 2 → 10"
+              ]
+            },
+            {
+              "prompt": "f-string ve iç içe koşul. Çıktı ne olur?",
+              "code": "age = 20\nhas_license = False\nif age > 18:\n    if has_license:\n        status = \"drive\"\n    else:\n        status = \"license\"\nelse:\n    status = \"young\"\nprint(f\"{age}:{status}\")",
+              "options": [
+                "20:young",
+                "age:status",
+                "20:license",
+                "20:drive"
+              ],
+              "answer": "20:license",
+              "explanation": "İç koşul yalnızca dış koşul doğruysa denenir.",
+              "steps": [
+                "age > 18 → True: dıştaki if",
+                "has_license → False: içteki else",
+                "status = 'license'",
+                "f-string → 20:license"
+              ]
+            },
+            {
+              "prompt": "if, elif, else. Çıktı ne olur?",
+              "code": "age = 68\nif age < 18:\n    status = \"Young\"\nelif age >= 18 and age <= 65:\n    status = \"Adult\"\nelse:\n    status = \"Old\"\nprint(status)",
+              "options": [
+                "Adult",
+                "Young",
+                "Hiçbir şey yazılmaz",
+                "Old"
+              ],
+              "answer": "Old",
+              "explanation": "Hiçbir koşul tutmazsa else çalışır.",
+              "steps": [
+                "68 < 18 → False",
+                "68 >= 18 and 68 <= 65 → False",
+                "else → status = 'Old'"
+              ]
+            },
+            {
+              "prompt": "De Morgan eşdeğerliği. Çıktı ne olur?",
+              "code": "a = True\nb = False\nc = True\nx = not (a and b) and c\ny = ((not a) or (not b)) and c\nprint(x, y)",
+              "options": [
+                "True True",
+                "False True",
+                "True False",
+                "False False"
+              ],
+              "answer": "True True",
+              "explanation": "not (a and b) ile (not a) or (not b) her zaman aynıdır (De Morgan).",
+              "steps": [
+                "a and b → False; not False → True; True and c → True",
+                "not a → False, not b → True; False or True → True; True and c → True"
+              ]
+            },
+            {
+              "prompt": "Mantıksal öncelik. Çıktı ne olur?",
+              "code": "x = 7\nprint(x > 5 and x < 10 or x == 0)\nprint(not x < 3 and x != 7)",
+              "options": [
+                "True\nTypeError",
+                "True\nFalse",
+                "True\nTrue",
+                "False\nFalse"
+              ],
+              "answer": "True\nFalse",
+              "explanation": "not, karşılaştırmadan sonra uygulanır: not x < 3, not (x < 3) demektir.",
+              "steps": [
+                "x > 5 and x < 10 → True; True or (x == 0) → True",
+                "not (x < 3) → True; x != 7 → False; True and False → False"
+              ]
+            },
+            {
+              "prompt": "Kalan ve kısayol operatörleri. Çıktı ne olur?",
+              "code": "a = 10\na %= 4\na += 3\na *= 2\nprint(a)",
+              "options": [
+                "2",
+                "17",
+                "10",
+                "26"
+              ],
+              "answer": "10",
+              "explanation": "a %= 4, a = a % 4 demektir.",
+              "steps": [
+                "10 % 4 → 2",
+                "2 + 3 → 5",
+                "5 × 2 → 10"
+              ]
+            },
+            {
+              "prompt": "bool() dönüşümünün sürprizi. Çıktı ne olur?",
+              "code": "a = bool(\"False\")\nb = bool(\"\")\nc = bool(\"0\")\nprint(a, b, c)",
+              "options": [
+                "False False False",
+                "False False True",
+                "True True True",
+                "True False True"
+              ],
+              "answer": "True False True",
+              "explanation": "bool() metnin içeriğine değil boş olup olmadığına bakar.",
+              "steps": [
+                "'False' boş olmayan bir metin → True",
+                "'' boş metin → False",
+                "'0' boş olmayan bir metin → True"
+              ]
+            },
+            {
+              "prompt": "Koşullar 6: her satırın çıktısı ne olur?",
+              "code": "print(5 > 3)\nprint(4 == 7)\nprint(\"*\" + \"*\" == \"**\")\nprint(\"*\" * 3 == \"***\")\nprint(\"*-\" == \"-*\")\nprint(\"5\" == 5)",
+              "options": [
+                "True\nFalse\nTrue\nTrue\nFalse\nFalse",
+                "True\nFalse\nTrue\nTrue\nFalse\nTrue",
+                "True\nFalse\nFalse\nTrue\nFalse\nFalse",
+                "True\nFalse\nTrue\nFalse\nTrue\nFalse"
+              ],
+              "answer": "True\nFalse\nTrue\nTrue\nFalse\nFalse",
+              "explanation": "Metinlerde sıra önemlidir; farklı türler asla eşit değildir.",
+              "steps": [
+                "5 > 3 → True; 4 == 7 → False",
+                "'*' + '*' birleştirir → '**' → True",
+                "'*' * 3 tekrar eder → '***' → True (farklı işlem, aynı sonuç)",
+                "'*-' ile '-*' farklı sırada → False",
+                "'5' metin, 5 sayı → False"
+              ]
+            },
+            {
+              "prompt": "Koşullar 7: şekil sorusunda 4 > 2 iken altı print satırından kaçı çalışır?",
+              "options": [
+                "4",
+                "3",
+                "6",
+                "0"
+              ],
+              "answer": "3",
+              "explanation": "4 > 2 True olduğu için yalnızca if bloğundaki üç print çalışır; else bloğu atlanır. 'Altı satırın tamamı yürütülür' yargısı yanlıştır. Karşılaştırmayı 4 < 2 yapmak şekli ters çevirir."
+            },
+            {
+              "prompt": "Koşullar 8: uyanik = 8 == 9 iken robot nasıl görünür?",
+              "code": "uyanik = 8 == 9\nprint(\"+-----+\")\nif uyanik:\n    print(\"| O O |\")\nelse:\n    print(\"| - - |\")\nprint(\"|  _  |\")\nprint(\"+-----+\")",
+              "options": [
+                "+-----+\n| O O |\n| - - |\n|  _  |\n+-----+",
+                "False",
+                "+-----+\n| - - |\n|  _  |\n+-----+",
+                "+-----+\n| O O |\n|  _  |\n+-----+"
+              ],
+              "answer": "+-----+\n| - - |\n|  _  |\n+-----+",
+              "explanation": "Bir karşılaştırmanın sonucu (True/False) değişkene atanabilir.",
+              "steps": [
+                "8 == 9 → False, uyanik = False",
+                "else bloğu çalışır: gözler kapalı | - - |",
+                "Ağız ve kenarlar bloğun dışında, her durumda çizilir"
+              ]
+            }
+          ],
+          "takeaway": "Türü (metin mi, sayı mı, bool mu) ve önceliği doğru belirlersen çoğu mantık sorusu mekanik hale gelir."
+        },
+        {
+          "id": "tahmin-radyo",
+          "slides": "1 Aralık uygulaması · 1–2",
+          "title": "Kampüs radyosu: izleme ve kuyruk",
+          "tag": "Tahmin",
+          "summary": "Uygulamanın ilk iki bölümü: yayın süresini adım adım izlemek ve kuyruk listesini düzenlemek.",
+          "checks": [
+            {
+              "prompt": "limit = 7 yerine limit = 6 yapılınca çıktı ne olur?",
+              "code": "istekler = [(\"H\", 3), (\"M\", 4), (\"K\", 2)]\nlimit = 6\nkalan = limit\nsecilen = []\n\nfor kod, dakika in istekler:\n    if dakika > kalan:\n        print(f\"{kod} SÜRE | kalan {kalan}\")\n        continue\n\n    secilen.append(kod)\n    kalan -= dakika\n    print(f\"{kod} KABUL | kalan {kalan}\")\n\nprint(\"Yayın sırası:\", \" \".join(secilen))",
+              "options": [
+                "H KABUL | kalan 3\nM KABUL | kalan -1\nK SÜRE | kalan -1\nYayın sırası: H M",
+                "H KABUL | kalan 3\nM SÜRE | kalan 3\nYayın sırası: H",
+                "H KABUL | kalan 6\nM KABUL | kalan 2\nK KABUL | kalan 0\nYayın sırası: H M K",
+                "H KABUL | kalan 3\nM SÜRE | kalan 3\nK KABUL | kalan 1\nYayın sırası: H K"
+              ],
+              "answer": "H KABUL | kalan 3\nM SÜRE | kalan 3\nK KABUL | kalan 1\nYayın sırası: H K",
+              "explanation": "continue döngüyü bitirmez: M sığmasa da K incelenir.",
+              "steps": [
+                "H: 3 > 6 False → kabul, kalan 6 - 3 = 3",
+                "M: 4 > 3 True → SÜRE yazılır, continue ile sıradaki isteğe geçilir",
+                "K: 2 > 3 False → kabul, kalan 1",
+                "Yayın sırası: H K, kalan 1 dakika"
+              ]
+            },
+            {
+              "prompt": "Kuyruk düzenleme: dört boşluk doğru doldurulunca çıktı ne olur?",
+              "code": "ilk_liste = \"H M\".split()\nikinci_liste = [\"K\", \"J\"]\n\nkuyruk = ilk_liste + ikinci_liste\nkuyruk[1] = \"B\"\nkuyruk.append(\"S\")\niptal_edilen = kuyruk.pop(0)\n\nprint(\"İptal:\", iptal_edilen)\nprint(\"Kuyruk:\", \" \".join(kuyruk))\nprint(\"Son iki:\", \" \".join(kuyruk[-2:]))",
+              "options": [
+                "İptal: H\nKuyruk: B K J S\nSon iki: J S",
+                "İptal: H\nKuyruk: H B K J S\nSon iki: J S",
+                "İptal: S\nKuyruk: H B K J\nSon iki: K J",
+                "İptal: H\nKuyruk: B K J S\nSon iki: B K"
+              ],
+              "answer": "İptal: H\nKuyruk: B K J S\nSon iki: J S",
+              "explanation": "Boşluklar: ilk_liste + ikinci_liste, append, pop, -2:",
+              "steps": [
+                "kuyruk = ilk_liste + ikinci_liste → ['H', 'M', 'K', 'J']",
+                "kuyruk[1] = 'B' → ['H', 'B', 'K', 'J']",
+                "append('S') → ['H', 'B', 'K', 'J', 'S']",
+                "pop(0) → 'H' çıkar: ['B', 'K', 'J', 'S']",
+                "kuyruk[-2:] → ['J', 'S']"
+              ]
+            },
+            {
+              "prompt": "Aynı kuyruk ve prova listesi. Çıktı ne olur?",
+              "code": "kuyruk = [\"B\", \"K\", \"J\", \"S\"]\nprint(kuyruk[::2], kuyruk[::-1])\nprova = kuyruk * 2\nprova.sort()\nprint(prova)\nprova.reverse()\nprint(prova)\nprova.clear()\nprint(prova, len(prova), len(kuyruk))",
+              "options": [
+                "['K', 'S'] ['B', 'K', 'J', 'S']\n['B', 'B', 'J', 'J', 'K', 'K', 'S', 'S']\n['S', 'S', 'K', 'K', 'J', 'J', 'B', 'B']\n[] 0 4",
+                "['B', 'J'] ['S', 'J', 'K', 'B']\n['B', 'B', 'J', 'J', 'K', 'K', 'S', 'S']\n['S', 'S', 'K', 'K', 'J', 'J', 'B', 'B']\n[] 0 4",
+                "['B', 'J'] ['S', 'J', 'K', 'B']\n['B', 'B', 'J', 'J', 'K', 'K', 'S', 'S']\n['S', 'S', 'K', 'K', 'J', 'J', 'B', 'B']\n[] 0 0",
+                "['B', 'K'] ['S', 'J', 'K', 'B']\n['B', 'J', 'K', 'S']\n['S', 'K', 'J', 'B']\n[] 0 4"
+              ],
+              "answer": "['B', 'J'] ['S', 'J', 'K', 'B']\n['B', 'B', 'J', 'J', 'K', 'K', 'S', 'S']\n['S', 'S', 'K', 'K', 'J', 'J', 'B', 'B']\n[] 0 4",
+              "explanation": "kuyruk * 2 yeni bir liste oluşturur; prova üzerindeki işlemler kuyruğu etkilemez, bu yüzden uzunluklar 0 ve 4.",
+              "steps": [
+                "kuyruk[::2] → 0. ve 2. elemanlar: ['B', 'J']",
+                "kuyruk[::-1] → ters",
+                "prova = kuyruk * 2 → yeni bir liste (8 eleman)",
+                "sort ve reverse prova'yı yerinde değiştirir",
+                "clear prova'yı boşaltır; kuyruk ayrı bir liste olduğu için 4 elemanlı kalır"
+              ]
+            }
+          ],
+          "takeaway": "Sıralı bir kuyruğu izlerken her istekten önce ve sonra kalan süreyi yaz; continue ile break'in farkı tam burada görünür."
+        },
+        {
+          "id": "tahmin-matrix",
+          "slides": "Koşullar · Matrix (a, b, d)",
+          "title": "Vize hazırlık: Matrix çıkış protokolü",
+          "tag": "Tahmin",
+          "summary": "Güvenlik kuralı: Neo uyanmışsa veya geçerli bir anahtarı varsa kapı açılabilir; ama bir ajan varsa kapı her durumda kilitli kalmalı. (c) şıkkı, yani kodu düzeltme, '3 · Kendin yaz' bölümünde.",
+          "checks": [
+            {
+              "prompt": "a) Terminal çıktısı ne olur?",
+              "code": "uyanmis = True\najan_var = True\nanahtar = \"1\"\n\nyetkili = anahtar == 1\ncikis = uyanmis or yetkili and not ajan_var\n\nprint(\"MATRIX\", \"KAPI\", sep=\"::\")\nprint(yetkili, cikis, sep=\" -> \")\n\nif cikis:\n    print(\"1\", \"0\", \"1\", sep=\"\")\n    print(\"0\", end=\"\")\n    if yetkili:\n        print(\"1\", end=\"\")\n    else:\n        print(\"0\", end=\"\")\n    print(\"0\")\n    print(\"1\", \"0\", \"1\", sep=\"\")\n    print(\"KAPI ACIK\")\nelse:\n    print(\"111\")\n    print(\"111\")\n    print(\"111\")\n    print(\"KAPI KILITLI\")",
+              "options": [
+                "MATRIX::KAPI\nTrue -> True\n101\n010\n101\nKAPI ACIK",
+                "MATRIX KAPI\nFalse -> True\n1 0 1\n0\n0\n0\n1 0 1\nKAPI ACIK",
+                "MATRIX::KAPI\nFalse -> True\n101\n000\n101\nKAPI ACIK",
+                "MATRIX::KAPI\nFalse -> False\n111\n111\n111\nKAPI KILITLI"
+              ],
+              "answer": "MATRIX::KAPI\nFalse -> True\n101\n000\n101\nKAPI ACIK",
+              "explanation": "Ajan olduğu hâlde kapı açılıyor: and, or'dan önce bağlandığı için 'not ajan_var' yalnızca yetkili ile birleşiyor.",
+              "steps": [
+                "anahtar = '1' metin; '1' == 1 → False, yetkili = False",
+                "cikis = uyanmis or (yetkili and not ajan_var) → True or ... → True",
+                "sep='::' → MATRIX::KAPI; sep=' -> ' → False -> True",
+                "cikis True: 101; sonra '0' end='' ile satırda kalır, yetkili False → '0' end='', sonra '0' ve satır biter → 000",
+                "101 ve KAPI ACIK"
+              ]
+            },
+            {
+              "prompt": "b) 'Başlangıçta yetkili değişkeninin değeri True olur.'",
+              "options": [
+                "True",
+                "False"
+              ],
+              "answer": "False",
+              "explanation": "anahtar = \"1\" bir metin, 1 bir sayı; farklı türler eşit değildir, yetkili False olur."
+            },
+            {
+              "prompt": "b) 'Python'da and, or işleminden önce değerlendirilir.'",
+              "options": [
+                "True",
+                "False"
+              ],
+              "answer": "True",
+              "explanation": "Öncelik: not, sonra and, en son or."
+            },
+            {
+              "prompt": "b) 'end=\"\", ilgili print() çağrısının sonunda yeni satıra geçilmesini engeller.'",
+              "options": [
+                "False",
+                "True"
+              ],
+              "answer": "True",
+              "explanation": "end varsayılan olarak \\n'dir; \"\" yapınca satır atlanmaz."
+            },
+            {
+              "prompt": "b) 'Mevcut programda ajan_var = True olduğunda cikis mutlaka False olur.'",
+              "options": [
+                "False",
+                "True"
+              ],
+              "answer": "False",
+              "explanation": "uyanmis True ise or'un sol tarafı zaten True'dur; ajan olsa da cikis True olur. Açık tam olarak bu."
+            },
+            {
+              "prompt": "d) Düzeltmeden sonra (cikis = (uyanmis or yetkili) and not ajan_var) ve uyanmis = False, ajan_var = False, anahtar = 1 iken ekrana gelen 0–1 deseni ne olur?",
+              "code": "uyanmis = False\najan_var = False\nanahtar = 1\nyetkili = anahtar == 1\ncikis = (uyanmis or yetkili) and not ajan_var\nif cikis:\n    print(\"1\", \"0\", \"1\", sep=\"\")\n    print(\"0\", end=\"\")\n    if yetkili:\n        print(\"1\", end=\"\")\n    else:\n        print(\"0\", end=\"\")\n    print(\"0\")\n    print(\"1\", \"0\", \"1\", sep=\"\")",
+              "options": [
+                "101\n000\n101",
+                "111\n111\n111",
+                "101\n0\n1\n0\n101",
+                "101\n010\n101"
+              ],
+              "answer": "101\n010\n101",
+              "explanation": "Orta satır üç ayrı print'ten oluşur; end=\"\" ilk ikisini aynı satırda tutar.",
+              "steps": [
+                "anahtar = 1 sayı; 1 == 1 → yetkili = True",
+                "cikis = (False or True) and not False → True",
+                "Orta satır: '0' (end='') + '1' (yetkili True, end='') + '0' → 010"
+              ]
+            }
+          ],
+          "takeaway": "Sınavdaki bu tip sorularda üç şeye bak: türler (\"1\" mi 1 mi), öncelik (and önce) ve end/sep."
+        }
+      ]
+    },
+    {
+      "id": "yaz",
+      "title": "3 · Kendin yaz",
+      "summary": "Kodu kendin yaz ve 'Çözümümü test et' ile kontrol et. Testler farklı girdilerle çalışır; yalnızca örnek çıktıyı yazdırmak yetmez. İpucu ve çözüm isteğe bağlıdır; önce ipucusuz dene.",
+      "cards": [
+        {
+          "id": "yaz-matrix",
+          "slides": "Koşullar · Matrix (c)",
+          "title": "Matrix: güvenlik açığını kapat",
+          "tag": "Düzelt",
+          "task": {
+            "id": "vize-matrix",
+            "title": "Matrix: güvenlik açığını kapat",
+            "level": "Düzelt",
+            "objective": "Doğal dildeki kuralı doğru parantezle koda çevir.",
+            "prompt": "Kural: Neo uyanmışsa VEYA geçerli anahtarı varsa kapı açılabilir; ANCAK ajan varsa kapı her durumda kilitli kalır. Program uyanmis, ajan_var (True/False) ve anahtar değerini okuyor. Yalnızca cikis satırını değiştirerek kuralı doğru uygula.",
+            "starterCode": "uyanmis = input() == \"True\"\najan_var = input() == \"True\"\nanahtar = int(input())\nyetkili = anahtar == 1\ncikis = uyanmis or yetkili and not ajan_var\n\nprint(\"MATRIX\", \"KAPI\", sep=\"::\")\nprint(yetkili, cikis, sep=\" -> \")\nif cikis:\n    print(\"1\", \"0\", \"1\", sep=\"\")\n    print(\"0\", end=\"\")\n    if yetkili:\n        print(\"1\", end=\"\")\n    else:\n        print(\"0\", end=\"\")\n    print(\"0\")\n    print(\"1\", \"0\", \"1\", sep=\"\")\n    print(\"KAPI ACIK\")\nelse:\n    print(\"111\")\n    print(\"111\")\n    print(\"111\")\n    print(\"KAPI KILITLI\")",
+            "solution": "uyanmis = input() == \"True\"\najan_var = input() == \"True\"\nanahtar = int(input())\nyetkili = anahtar == 1\ncikis = (uyanmis or yetkili) and not ajan_var\n\nprint(\"MATRIX\", \"KAPI\", sep=\"::\")\nprint(yetkili, cikis, sep=\" -> \")\nif cikis:\n    print(\"1\", \"0\", \"1\", sep=\"\")\n    print(\"0\", end=\"\")\n    if yetkili:\n        print(\"1\", end=\"\")\n    else:\n        print(\"0\", end=\"\")\n    print(\"0\")\n    print(\"1\", \"0\", \"1\", sep=\"\")\n    print(\"KAPI ACIK\")\nelse:\n    print(\"111\")\n    print(\"111\")\n    print(\"111\")\n    print(\"KAPI KILITLI\")",
+            "hints": [
+              "Kural 'VEYA'yı bir grup olarak kuruyor, 'ANCAK ajan varsa' bu grubun tamamını kesiyor.",
+              "Parantez: (uyanmis or yetkili) and not ajan_var"
+            ],
+            "tests": [
+              {
+                "label": "Uyanık ama ajan var",
+                "stdin": "True\nTrue\n0",
+                "expectedOutput": "MATRIX::KAPI\nFalse -> False\n111\n111\n111\nKAPI KILITLI"
+              },
+              {
+                "label": "Anahtarlı, ajan yok",
+                "stdin": "False\nFalse\n1",
+                "expectedOutput": "MATRIX::KAPI\nTrue -> True\n101\n010\n101\nKAPI ACIK"
+              },
+              {
+                "label": "Hiçbiri yok",
+                "stdin": "False\nFalse\n0",
+                "expectedOutput": "MATRIX::KAPI\nFalse -> False\n111\n111\n111\nKAPI KILITLI"
+              },
+              {
+                "label": "Uyanık, ajan yok",
+                "stdin": "True\nFalse\n0",
+                "expectedOutput": "MATRIX::KAPI\nFalse -> True\n101\n000\n101\nKAPI ACIK"
+              }
+            ],
+            "exampleInput": "True\nTrue\n0",
+            "exampleOutput": "MATRIX::KAPI\nFalse -> False\n111\n111\n111\nKAPI KILITLI",
+            "moduleId": 0,
+            "sectionId": "vize"
+          },
+          "takeaway": "Doğal dildeki 'ancak' genellikle bütün önceki koşulu kapsar; parantezi sen koymalısın."
+        },
+        {
+          "id": "yaz-string",
+          "slides": "String görevi (01–11)",
+          "title": "Duyuru denetleyicisi",
+          "tag": "Sıfırdan yaz",
+          "task": {
+            "id": "vize-string",
+            "title": "Python Atölyesi duyuru denetleyicisi",
+            "level": "Sıfırdan yaz",
+            "objective": "Metin tanımlama, indeks, len, for, in/not in ve if'i tek programda kullan.",
+            "prompt": "Görev kâğıdındaki 11 adımı tek programda yap. Otomatik kontrol için çıktı tam olarak şu sırada olmalı: 'Etkinlik: ...', 'Kayıt kodu: ...', 'Alıntı: ...', 'Duyuru:' ve alt satırlarda duyuru, 'Slogan:' ve alt satırlarda slogan, 'İlk karakter: P', 'Son karakter: i', 'Etkinlik adı uzunluğu: 15', 'Duyuru uzunluğu: ...', kayıt kodunun harfleri alt alta, 'Etkinlik adı duyuruda: True', 'İptal duyuruda yok: True', sonra duyuruda varsa 'Kayıt kodu duyuruda mevcut.', 'Katılım ücretsiz.' ve 'Etkinlik planlandığı gibi devam ediyor.' Alıntıyı tek tırnakla, duyuruyu üç çift tırnakla, sloganı üç tek tırnakla yaz.",
+            "starterCode": "etkinlik_adi = \"Python Atölyesi\"\n# kayit_kodu, alinti (tek tırnakla), duyuru (üç çift tırnak), slogan (üç tek tırnak) değişkenlerini tanımla\n\nprint(\"Etkinlik:\", etkinlik_adi)\n# sıradaki adımları ekle",
+            "solution": "etkinlik_adi = \"Python Atölyesi\"\nkayit_kodu = 'PYTHON26'\nalinti = 'Koordinatör: \"Yerler sınırlıdır.\"'\nduyuru = \"\"\"Merhaba öğrenciler!\nPython Atölyesi için kayıtlar başladı.\nKayıt kodu PYTHON26; katılım ücretsizdir.\"\"\"\nslogan = '''Merak et.\nKodla.\nGeliştir.'''\n\nprint(\"Etkinlik:\", etkinlik_adi)\nprint(\"Kayıt kodu:\", kayit_kodu)\nprint(\"Alıntı:\", alinti)\nprint(\"Duyuru:\")\nprint(duyuru)\nprint(\"Slogan:\")\nprint(slogan)\nprint(\"İlk karakter:\", etkinlik_adi[0])\nprint(\"Son karakter:\", etkinlik_adi[-1])\nprint(\"Etkinlik adı uzunluğu:\", len(etkinlik_adi))\nprint(\"Duyuru uzunluğu:\", len(duyuru))\nfor karakter in kayit_kodu:\n    print(karakter)\nprint(\"Etkinlik adı duyuruda:\", etkinlik_adi in duyuru)\nprint(\"İptal duyuruda yok:\", \"iptal\" not in duyuru)\nif \"PYTHON26\" in duyuru:\n    print(\"Kayıt kodu duyuruda mevcut.\")\nif \"ücretsiz\" in duyuru:\n    print(\"Katılım ücretsiz.\")\nif \"iptal\" not in duyuru:\n    print(\"Etkinlik planlandığı gibi devam ediyor.\")",
+            "hints": [
+              "İçinde çift tırnak olan metni tek tırnakla yaz: 'Koordinatör: \"Yerler sınırlıdır.\"'. İlk ve son karakter: etkinlik_adi[0], etkinlik_adi[-1].",
+              "for karakter in kayit_kodu: print(karakter). in sonucu bir bool'dur: print(\"Etkinlik adı duyuruda:\", etkinlik_adi in duyuru)."
+            ],
+            "tests": [
+              {
+                "label": "Tam program",
+                "stdin": "",
+                "expectedOutput": "Etkinlik: Python Atölyesi\nKayıt kodu: PYTHON26\nAlıntı: Koordinatör: \"Yerler sınırlıdır.\"\nDuyuru:\nMerhaba öğrenciler!\nPython Atölyesi için kayıtlar başladı.\nKayıt kodu PYTHON26; katılım ücretsizdir.\nSlogan:\nMerak et.\nKodla.\nGeliştir.\nİlk karakter: P\nSon karakter: i\nEtkinlik adı uzunluğu: 15\nDuyuru uzunluğu: 100\nP\nY\nT\nH\nO\nN\n2\n6\nEtkinlik adı duyuruda: True\nİptal duyuruda yok: True\nKayıt kodu duyuruda mevcut.\nKatılım ücretsiz.\nEtkinlik planlandığı gibi devam ediyor."
+              }
+            ],
+            "exampleInput": "",
+            "exampleOutput": "Etkinlik: Python Atölyesi\nKayıt kodu: PYTHON26\nAlıntı: Koordinatör: \"Yerler sınırlıdır.\"\nDuyuru:\nMerhaba öğrenciler!\nPython Atölyesi için kayıtlar başladı.\nKayıt kodu PYTHON26; katılım ücretsizdir.\nSlogan:\nMerak et.\nKodla.\nGeliştir.\nİlk karakter: P\nSon karakter: i\nEtkinlik adı uzunluğu: 15\nDuyuru uzunluğu: 100\nP\nY\nT\nH\nO\nN\n2\n6\nEtkinlik adı duyuruda: True\nİptal duyuruda yok: True\nKayıt kodu duyuruda mevcut.\nKatılım ücretsiz.\nEtkinlik planlandığı gibi devam ediyor.",
+            "moduleId": 0,
+            "sectionId": "vize"
+          },
+          "takeaway": "Aynı metni farklı sorularla (indeks, uzunluk, in) sorgulamak, string bölümünün bütün sınav konusu."
+        },
+        {
+          "id": "yaz-kuyruk",
+          "slides": "1 Aralık uygulaması · 2",
+          "title": "Radyo: yayın kuyruğunu düzenle",
+          "tag": "Tamamla",
+          "task": {
+            "id": "vize-kuyruk",
+            "title": "Yayın kuyruğunu düzenle",
+            "level": "Tamamla",
+            "objective": "Liste birleştirme, indeksle değiştirme, append, pop ve negatif dilimi kullan.",
+            "prompt": "İki sunucunun listesi iki satırda geliyor. Listeleri sırayla birleştir, ikinci kaydı B yap, sona S ekle, ilk kaydı çıkarıp sakla ve sonuçları yazdır. Dört ___ boşluğunu doldur.",
+            "starterCode": "ilk_liste = input().split()\nikinci_liste = input().split()\n\nkuyruk = ___\nkuyruk[1] = \"B\"\nkuyruk.___(\"S\")\niptal_edilen = kuyruk.___(0)\n\nprint(\"İptal:\", iptal_edilen)\nprint(\"Kuyruk:\", \" \".join(kuyruk))\nprint(\"Son iki:\", \" \".join(kuyruk[___]))",
+            "solution": "ilk_liste = input().split()\nikinci_liste = input().split()\n\nkuyruk = ilk_liste + ikinci_liste\nkuyruk[1] = \"B\"\nkuyruk.append(\"S\")\niptal_edilen = kuyruk.pop(0)\n\nprint(\"İptal:\", iptal_edilen)\nprint(\"Kuyruk:\", \" \".join(kuyruk))\nprint(\"Son iki:\", \" \".join(kuyruk[-2:]))",
+            "hints": [
+              "Birleştirme için + kullanılır; sona ekleyen metot append, çıkarıp değeri döndüren pop.",
+              "Son iki eleman dilimi: kuyruk[-2:]"
+            ],
+            "tests": [
+              {
+                "label": "Derstekiler",
+                "stdin": "H M\nK J",
+                "expectedOutput": "İptal: H\nKuyruk: B K J S\nSon iki: J S"
+              },
+              {
+                "label": "Farklı kayıtlar",
+                "stdin": "A C D\nE",
+                "expectedOutput": "İptal: A\nKuyruk: B D E S\nSon iki: E S"
+              },
+              {
+                "label": "Kısa listeler",
+                "stdin": "X\nY Z",
+                "expectedOutput": "İptal: X\nKuyruk: B Z S\nSon iki: Z S"
+              }
+            ],
+            "exampleInput": "H M\nK J",
+            "exampleOutput": "İptal: H\nKuyruk: B K J S\nSon iki: J S",
+            "moduleId": 0,
+            "sectionId": "vize"
+          },
+          "takeaway": "pop hem çıkarır hem döndürür; append ise yalnızca ekler ve None döndürür."
+        },
+        {
+          "id": "yaz-karar",
+          "slides": "1 Aralık uygulaması · 3",
+          "title": "Radyo: süreyi bul, kararı ver",
+          "tag": "Tamamla",
+          "task": {
+            "id": "vize-karar",
+            "title": "Süreyi bul, kararı ver",
+            "level": "Tamamla",
+            "objective": "Aramada 'bulunamadı' sonucunu doğru yere koy ve öncelik sırasını koşul sırasına çevir.",
+            "prompt": "sure_bul kodu bulursa süresini, bulamazsa None döndürsün. karar_ver şu öncelikle karar versin: BITIR → DUR; arşivde yok → TANIMSIZ; daha önce kabul edilmiş (secilen listesinde) → TEKRAR; süre kalan süreden büyük → SÜRE; diğer → KABUL. Girdi: ilk satır sorgu sayısı, sonraki her satır 'kod kalan [önceden seçilenler]'. Program her sorgu için 'kod karar' yazar.",
+            "starterCode": "arsiv = [(\"J\", 1), (\"H\", 3), (\"M\", 4),\n         (\"S\", 6), (\"K\", 2), (\"B\", 5)]\n\ndef sure_bul(kod, arsiv):\n    for kayit_kodu, dakika in arsiv:\n        if kayit_kodu == kod:\n            return dakika\n        return None\n\ndef karar_ver(kod, secilen, kalan=12):\n    if kod == \"BITIR\":\n        return \"DUR\"\n    dakika = sure_bul(kod, arsiv)\n    # Buradan sonrasını tamamla: TANIMSIZ, TEKRAR, SÜRE, KABUL\n    return \"KABUL\"\n\nfor _ in range(int(input())):\n    parcalar = input().split()\n    kod, kalan = parcalar[0], int(parcalar[1])\n    secilen = parcalar[2:]\n    print(kod, karar_ver(kod, secilen, kalan))",
+            "solution": "arsiv = [(\"J\", 1), (\"H\", 3), (\"M\", 4),\n         (\"S\", 6), (\"K\", 2), (\"B\", 5)]\n\ndef sure_bul(kod, arsiv):\n    for kayit_kodu, dakika in arsiv:\n        if kayit_kodu == kod:\n            return dakika\n    return None\n\ndef karar_ver(kod, secilen, kalan=12):\n    if kod == \"BITIR\":\n        return \"DUR\"\n    dakika = sure_bul(kod, arsiv)\n    if dakika is None:\n        return \"TANIMSIZ\"\n    if kod in secilen:\n        return \"TEKRAR\"\n    if dakika > kalan:\n        return \"SÜRE\"\n    return \"KABUL\"\n\nfor _ in range(int(input())):\n    parcalar = input().split()\n    kod, kalan = parcalar[0], int(parcalar[1])\n    secilen = parcalar[2:]\n    print(kod, karar_ver(kod, secilen, kalan))",
+            "hints": [
+              "Başlangıç kodundaki sure_bul'da return None döngünün içinde: yalnızca ilk kayda bakıyor. Onu döngüden sonraya al.",
+              "Koşullar öncelik sırasıyla: if dakika is None → TANIMSIZ; if kod in secilen → TEKRAR; if dakika > kalan → SÜRE; return KABUL."
+            ],
+            "tests": [
+              {
+                "label": "Üç kritik test",
+                "stdin": "3\nM 1 M\nK 2\nX 12",
+                "expectedOutput": "M TEKRAR\nK KABUL\nX TANIMSIZ"
+              },
+              {
+                "label": "Sıra önemli",
+                "stdin": "4\nBITIR 0\nB 4\nB 5\nH 12 J H",
+                "expectedOutput": "BITIR DUR\nB SÜRE\nB KABUL\nH TEKRAR"
+              },
+              {
+                "label": "Tam sığan kayıt",
+                "stdin": "2\nS 6 J\nJ 0",
+                "expectedOutput": "S KABUL\nJ SÜRE"
+              }
+            ],
+            "exampleInput": "3\nM 1 M\nK 2\nX 12",
+            "exampleOutput": "M TEKRAR\nK KABUL\nX TANIMSIZ",
+            "moduleId": 0,
+            "sectionId": "vize"
+          },
+          "takeaway": "Öncelik tablosu, if sırası demektir: M hem tekrar hem süreye sığmıyorsa, önce yazılan TEKRAR koşulu kazanır."
+        },
+        {
+          "id": "yaz-prova",
+          "slides": "1 Aralık uygulaması · 4",
+          "title": "Radyo: üç mantık hatasını bul",
+          "tag": "Düzelt",
+          "task": {
+            "id": "vize-prova",
+            "title": "Prova programındaki üç hata",
+            "level": "Düzelt",
+            "objective": "Sözdizimi hatası vermeyen ama yanlış sonuç üreten kodu testlerle onar.",
+            "prompt": "prova fonksiyonunda üç mantık hatası var: yayın bitirme kuralı, tam sığan kaydın reddi ve kalan sürenin güncellenmesi. Her seferinde yalnızca bir satırı değiştirip testleri yeniden çalıştır. Girdi: ilk satır limit, ikinci satır 'kod:dakika' kayıtları.",
+            "starterCode": "def prova(kayitlar, limit):\n    secilen = []\n    kalan = limit\n    i = 0\n\n    while i < len(kayitlar):\n        kod, dakika = kayitlar[i]\n        i += 1\n\n        if kod == \"BITIR\":\n            continue\n\n        if dakika >= kalan:\n            continue\n\n        secilen.append(kod)\n        kalan += dakika\n\n    return secilen, kalan\n\nlimit = int(input())\nkayitlar = []\nfor parca in input().split():\n    kod, dakika = parca.split(\":\")\n    kayitlar.append((kod, int(dakika)))\nprint(prova(kayitlar, limit))",
+            "solution": "def prova(kayitlar, limit):\n    secilen = []\n    kalan = limit\n    i = 0\n\n    while i < len(kayitlar):\n        kod, dakika = kayitlar[i]\n        i += 1\n\n        if kod == \"BITIR\":\n            break\n\n        if dakika > kalan:\n            continue\n\n        secilen.append(kod)\n        kalan -= dakika\n\n    return secilen, kalan\n\nlimit = int(input())\nkayitlar = []\nfor parca in input().split():\n    kod, dakika = parca.split(\":\")\n    kayitlar.append((kod, int(dakika)))\nprint(prova(kayitlar, limit))",
+            "hints": [
+              "Test A (J:1, limit 3) kalanın azalması gerektiğini, test B (K:2, limit 2) tam sığan kaydın kabul edilmesi gerektiğini, test C (BITIR önce) döngünün durması gerektiğini gösteriyor.",
+              "continue → break; >= → >; += → -="
+            ],
+            "tests": [
+              {
+                "label": "A",
+                "stdin": "3\nJ:1",
+                "expectedOutput": "(['J'], 2)"
+              },
+              {
+                "label": "B",
+                "stdin": "2\nK:2",
+                "expectedOutput": "(['K'], 0)"
+              },
+              {
+                "label": "C",
+                "stdin": "6\nBITIR:0 M:4",
+                "expectedOutput": "([], 6)"
+              },
+              {
+                "label": "Karışık",
+                "stdin": "10\nJ:1 H:3 BITIR:0 M:4",
+                "expectedOutput": "(['J', 'H'], 6)"
+              }
+            ],
+            "exampleInput": "3\nJ:1",
+            "exampleOutput": "(['J'], 2)",
+            "moduleId": 0,
+            "sectionId": "vize"
+          },
+          "takeaway": "Her düzeltmeyi tek başına test et: hangi testin hangi hatayı yakaladığını görmek, hatanın yerini gösterir."
+        },
+        {
+          "id": "yaz-yayin",
+          "slides": "1 Aralık uygulaması · 5",
+          "title": "Radyo: canlı yayın masası",
+          "tag": "Sıfırdan yaz",
+          "task": {
+            "id": "vize-yayin",
+            "title": "Canlı yayın masasını yönet",
+            "level": "Sıfırdan yaz",
+            "objective": "Önceki adımlardaki fonksiyonları birleştirip bütün programı kur.",
+            "prompt": "İlk satırda yayın süresi, ikinci satırda boşlukla ayrılmış istek kodları gelir. yayin_akisi(istekler, arsiv, limit) her isteği sırayla işlesin: karar_ver kararı versin; yalnızca KABUL listeyi ve kalan süreyi değiştirsin; DUR'da döngüden çıkılsın. Her adımda enumerate ile f'{adim}. {kod} {karar} | kalan {kalan}' yaz (adımlar 1'den başlar, DUR satırı da yazılır). Sonda 'Yayın sırası: ...', 'Son iki: ...' (boş listede —) ve 'Kalan: N dk'.",
+            "starterCode": "arsiv = [(\"J\", 1), (\"H\", 3), (\"M\", 4),\n         (\"S\", 6), (\"K\", 2), (\"B\", 5)]\n\n# sure_bul, karar_ver ve yayin_akisi fonksiyonlarını yaz\n\nlimit = int(input())\nistekler = input().split()",
+            "solution": "arsiv = [(\"J\", 1), (\"H\", 3), (\"M\", 4),\n         (\"S\", 6), (\"K\", 2), (\"B\", 5)]\n\ndef sure_bul(kod, arsiv):\n    for kayit_kodu, dakika in arsiv:\n        if kayit_kodu == kod:\n            return dakika\n    return None\n\ndef karar_ver(kod, secilen, kalan=12):\n    if kod == \"BITIR\":\n        return \"DUR\"\n    dakika = sure_bul(kod, arsiv)\n    if dakika is None:\n        return \"TANIMSIZ\"\n    if kod in secilen:\n        return \"TEKRAR\"\n    if dakika > kalan:\n        return \"SÜRE\"\n    return \"KABUL\"\n\ndef yayin_akisi(istekler, arsiv, limit=12):\n    secilen = []\n    kalan = limit\n    for adim, kod in enumerate(istekler, start=1):\n        karar = karar_ver(kod, secilen, kalan)\n        if karar == \"KABUL\":\n            secilen.append(kod)\n            kalan -= sure_bul(kod, arsiv)\n        print(f\"{adim}. {kod} {karar} | kalan {kalan}\")\n        if karar == \"DUR\":\n            break\n    return secilen, kalan\n\nlimit = int(input())\nistekler = input().split()\nsecilen, kalan = yayin_akisi(istekler, arsiv, limit)\nprint(\"Yayın sırası:\", \" \".join(secilen) if secilen else \"—\")\nprint(\"Son iki:\", \" \".join(secilen[-2:]) if secilen else \"—\")\nprint(\"Kalan:\", kalan, \"dk\")",
+            "hints": [
+              "for adim, kod in enumerate(istekler, start=1): ile adım numarası 1'den başlar. Kararı karar_ver(kod, secilen, kalan) ile al; kalan süreyi mutlaka geçir.",
+              "KABUL ise secilen.append(kod) ve kalan -= sure_bul(kod, arsiv). Satırı yazdıktan sonra karar DUR ise break. Boş liste için: ' '.join(secilen) if secilen else '—'."
+            ],
+            "tests": [
+              {
+                "label": "İlk komutta kapanır",
+                "stdin": "12\nBITIR M",
+                "expectedOutput": "1. BITIR DUR | kalan 12\nYayın sırası: —\nSon iki: —\nKalan: 12 dk"
+              },
+              {
+                "label": "Son kayıt tam sığar",
+                "stdin": "12\nS M K BITIR",
+                "expectedOutput": "1. S KABUL | kalan 6\n2. M KABUL | kalan 2\n3. K KABUL | kalan 0\n4. BITIR DUR | kalan 0\nYayın sırası: S M K\nSon iki: M K\nKalan: 0 dk"
+              },
+              {
+                "label": "Uzun kayıt atlanır",
+                "stdin": "8\nB S K J BITIR",
+                "expectedOutput": "1. B KABUL | kalan 3\n2. S SÜRE | kalan 3\n3. K KABUL | kalan 1\n4. J KABUL | kalan 0\n5. BITIR DUR | kalan 0\nYayın sırası: B K J\nSon iki: K J\nKalan: 0 dk"
+              },
+              {
+                "label": "Tanımsız, tekrar, bitiş",
+                "stdin": "12\nX H H K BITIR B",
+                "expectedOutput": "1. X TANIMSIZ | kalan 12\n2. H KABUL | kalan 9\n3. H TEKRAR | kalan 9\n4. K KABUL | kalan 7\n5. BITIR DUR | kalan 7\nYayın sırası: H K\nSon iki: H K\nKalan: 7 dk"
+              }
+            ],
+            "exampleInput": "12\nBITIR M",
+            "exampleOutput": "1. BITIR DUR | kalan 12\nYayın sırası: —\nSon iki: —\nKalan: 12 dk",
+            "moduleId": 0,
+            "sectionId": "vize"
+          },
+          "takeaway": "Büyük program küçük fonksiyonların toplamıdır: önce sure_bul, sonra karar_ver, en son akış."
+        },
+        {
+          "id": "yaz-tfidf",
+          "slides": "Python Ders Uygulama Görevi",
+          "title": "Hata kayıtlarını etiketle (TF-IDF)",
+          "tag": "Sıfırdan yaz",
+          "bullets": [
+            "TF (terim sıklığı): kelimenin kayıttaki tekrar sayısı / kayıttaki toplam kelime sayısı. Yalnızca o kayda bağlıdır.",
+            "DF: kelimenin kaç farklı kayıtta geçtiği. IDF = log2(toplam kayıt sayısı / DF). Her kayıtta geçen 'hata' için log2(1) = 0: hiç ayırt edici değil.",
+            "Puan = TF × IDF. Kaydı en iyi ayırt eden kelime en yüksek puanlı olandır."
+          ],
+          "checks": [
+            {
+              "prompt": "Listeye 'hata modem' eklenince ilk kaydın ('hata ağ ağ modem') etiketi ne olur?",
+              "options": [
+                "ağ",
+                "modem",
+                "hata",
+                "Değişmez, modem kalır"
+              ],
+              "answer": "ağ",
+              "explanation": "Önce modem (0.25 × log2(4/1) = 0.5) ağ'dan (0.5 × log2(4/3) ≈ 0.208) yüksekti. Beşinci kayıtla modem iki kayıtta geçer: 0.25 × log2(5/2) ≈ 0.330; ağ 0.5 × log2(5/3) ≈ 0.368 olur ve etiket ağ'a döner.",
+              "steps": [
+                "TF değerleri değişmez: hata 0.25, ağ 0.5, modem 0.25",
+                "N 4'ten 5'e çıkar; modem'in DF'i 1'den 2'ye çıkar",
+                "modem: 0.25 × log2(2.5) ≈ 0.330",
+                "ağ: 0.5 × log2(5/3) ≈ 0.368 → etiket ağ",
+                "hata: her kayıtta geçtiği için IDF yine 0"
+              ]
+            },
+            {
+              "prompt": "Yeni kayıt eklenince hangi sayılar sabit kalır?",
+              "options": [
+                "Hiçbiri",
+                "TF değerleri",
+                "IDF değerleri",
+                "Puanların hepsi"
+              ],
+              "answer": "TF değerleri",
+              "explanation": "TF yalnızca kaydın kendi kelimelerine bağlıdır. IDF toplam kayıt sayısına ve DF'e bağlı olduğu için değişir; puanlar da IDF'e bağlı olduğu için değişebilir."
+            }
+          ],
+          "task": {
+            "id": "vize-tfidf",
+            "title": "TF-IDF ile etiket",
+            "level": "Sıfırdan yaz",
+            "objective": "Hazır kütüphane kullanmadan TF-IDF puanını hesapla ve her kayda etiket ver.",
+            "prompt": "İlk satır kayıt sayısı, sonraki her satır bir kayıt. Her kelime için TF = kayıttaki sayısı / kayıttaki kelime sayısı, IDF = math.log2(kayıt sayısı / kelimenin geçtiği kayıt sayısı), puan = TF × IDF. Her kayıt için en yüksek puanlı kelimeyi '1. kayıt: modem (0.500)' biçiminde yaz (puan üç ondalıkla). Eşitlikte kayıtta önce geçen kelime seçilir.",
+            "starterCode": "import math\n\nkayitlar = [input() for _ in range(int(input()))]\nkelime_listeleri = [kayit.split() for kayit in kayitlar]\nN = len(kelime_listeleri)\n\nfor numara, kelimeler in enumerate(kelime_listeleri, start=1):\n    # her kelimenin TF, DF, IDF ve puanını hesapla; en yükseğini seç\n    print(f\"{numara}. kayıt: ?\")",
+            "solution": "import math\n\nkayitlar = [input() for _ in range(int(input()))]\nkelime_listeleri = [kayit.split() for kayit in kayitlar]\nN = len(kelime_listeleri)\n\nfor numara, kelimeler in enumerate(kelime_listeleri, start=1):\n    en_iyi, en_iyi_puan = None, -1.0\n    for kelime in kelimeler:\n        tf = kelimeler.count(kelime) / len(kelimeler)\n        df = 0\n        for diger in kelime_listeleri:\n            if kelime in diger:\n                df += 1\n        puan = tf * math.log2(N / df)\n        if puan > en_iyi_puan:\n            en_iyi, en_iyi_puan = kelime, puan\n    print(f\"{numara}. kayıt: {en_iyi} ({en_iyi_puan:.3f})\")",
+            "hints": [
+              "TF: kelimeler.count(kelime) / len(kelimeler). DF: kelime listelerini dolaşıp kelimenin geçtiği kayıtları say.",
+              "Puanı math.log2(N / df) ile çarp; en büyüğü için en_iyi_puan = -1 ile başla ve yalnızca puan > en_iyi_puan ise güncelle (eşitlikte ilk kelime kalır)."
+            ],
+            "tests": [
+              {
+                "label": "Görevdeki dört kayıt",
+                "stdin": "4\nhata ağ ağ modem\nhata ağ sunucu sunucu\nhata ağ sunucu\nhata parola parola oturum",
+                "expectedOutput": "1. kayıt: modem (0.500)\n2. kayıt: sunucu (0.500)\n3. kayıt: sunucu (0.333)\n4. kayıt: parola (1.000)"
+              },
+              {
+                "label": "Beşinci kayıt eklenince",
+                "stdin": "5\nhata ağ ağ modem\nhata ağ sunucu sunucu\nhata ağ sunucu\nhata parola parola oturum\nhata modem",
+                "expectedOutput": "1. kayıt: ağ (0.368)\n2. kayıt: sunucu (0.661)\n3. kayıt: sunucu (0.441)\n4. kayıt: parola (1.161)\n5. kayıt: modem (0.661)"
+              },
+              {
+                "label": "İki kayıt",
+                "stdin": "2\nyazici kagit kagit\nyazici toner",
+                "expectedOutput": "1. kayıt: kagit (0.667)\n2. kayıt: toner (0.500)"
+              }
+            ],
+            "exampleInput": "4\nhata ağ ağ modem\nhata ağ sunucu sunucu\nhata ağ sunucu\nhata parola parola oturum",
+            "exampleOutput": "1. kayıt: modem (0.500)\n2. kayıt: sunucu (0.500)\n3. kayıt: sunucu (0.333)\n4. kayıt: parola (1.000)",
+            "moduleId": 0,
+            "sectionId": "vize"
+          },
+          "takeaway": "TF kaydın içine, IDF bütün kayıtlara bakar; bir kelime her yerde geçiyorsa (hata) hiçbir kaydı ayırt etmez."
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,11 @@
 [
   {
+    "id": "vize-pekistirme",
+    "title": "Vize pekiştirme",
+    "subtitle": "Koşullar, metinler, listeler, döngüler, fonksiyonlar ve derste verilen uygulamalar",
+    "cards": 21
+  },
+  {
     "id": "mantik-akislari",
     "title": "Mantık Akışları",
     "subtitle": "Specification, counterexample, testing, code review, complexity",

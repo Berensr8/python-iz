@@ -328,8 +328,22 @@ check("Hocanın soruları kaynak dosyasını taşır, pratikte yer alır; notlar
         if (card.output && card.fixOutput) assert.notEqual(card.output, card.fixOutput, card.id);
         if (card.check) assert.ok(card.check.options.includes(card.check.answer), card.id);
       }
-      assert.ok(cards.filter(card => card.questions?.length).length >= 15, "hocanın soruları cevaplanmalı");
+      if (entry.id === "mantik-akislari") assert.ok(cards.filter(card => card.questions?.length).length >= 15, "hocanın soruları cevaplanmalı");
+      for (const item of cards.flatMap(card => card.checks ?? [])) assert.ok(item.options.includes(item.answer) && new Set(item.options).size === item.options.length, item.prompt);
     });
+    // Kaynaklardaki yazma görevleri: referans çözüm geçer, başlangıç kodu ve sabit örnek çıktı geçmez.
+    for (const task of resource.parts.flatMap(part => part.cards).map(card => card.task).filter(Boolean)) {
+      const solved = await runtime.assess(py, task.solution, task.tests);
+      const starter = await runtime.assess(py, task.starterCode, task.tests);
+      check(`Kaynak görevi ${task.id}: çözüm geçer, başlangıç kodu geçmez`, () => {
+        assert.ok(solved.every(result => result.passed), JSON.stringify(solved.filter(result => !result.passed)));
+        assert.ok(starter.some(result => !result.passed));
+      });
+      if (task.tests.length > 1) {
+        const hardcoded = await runtime.assess(py, `print(${JSON.stringify(task.exampleOutput)})`, task.tests);
+        check(`Kaynak görevi ${task.id}: sabit örnek çıktı reddedilir`, () => assert.ok(hardcoded.some(result => !result.passed)));
+      }
+    }
   }
 }
 check("Terminal renk kodları çıktıda terminal gibi çözülür", () => {

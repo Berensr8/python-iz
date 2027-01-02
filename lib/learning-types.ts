@@ -128,6 +128,8 @@ export type QuizSession = {
 };
 
 
+export type ResourceCheck = { prompt: string; code?: string; options: string[]; answer: string; explanation: string; steps?: string[] };
+
 /** A study area for one of the student's course resources (content/resources/<id>.json). */
 export type ResourceCard = {
   id: string; slides: string; title: string; tag?: string;
@@ -140,13 +142,19 @@ export type ResourceCard = {
   fixCode?: string; fixOutput?: string;
   /** Read-only code for local Python (e.g. a library the browser lacks). */
   localCode?: string;
-  check?: { prompt: string; options: string[]; answer: string; explanation: string };
+  check?: ResourceCheck;
+  /** Several short questions, e.g. output prediction, each with its own code and a step-by-step answer. */
+  checks?: ResourceCheck[];
+  /** A write-it-yourself task, assessed with the same tests as the module writing tasks. */
+  task?: WritingTask;
   /** Where running the code disagrees with the source. */
   caution?: string;
   takeaway?: string;
 };
 export type StudyResource = {
   id: string; title: string; subtitle: string; source: string; intro: string;
+  /** Word put before each card's source reference ("Slayt 5–6"); empty when the reference names its file. */
+  sourceLabel?: string;
   parts: { id: string; title: string; summary: string; cards: ResourceCard[] }[];
 };
 export type ResourceSummary = { id: string; title: string; subtitle: string; cards: number };

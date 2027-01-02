@@ -186,11 +186,20 @@ for (const entry of resourceIndex) {
   for (const card of cards) {
     const label = `Kaynak ${entry.id} ${card.id}`;
     if (!card.title || !card.slides) failures.push(`${label}: başlık ya da slayt numarası eksik.`);
-    if (!card.code && !card.fixCode && !card.table && !card.questions) failures.push(`${label}: içerik yok.`);
+    if (!card.code && !card.fixCode && !card.table && !card.questions && !card.checks && !card.task && !card.bullets) failures.push(`${label}: içerik yok.`);
     if (card.code) await verifyCode(`${label} kod`, card.code, card.output);
     if (card.fixCode) await verifyCode(`${label} düzeltme`, card.fixCode, card.fixOutput);
     if (card.check && (!card.check.options.includes(card.check.answer) || new Set(card.check.options).size !== card.check.options.length || !card.check.explanation)) failures.push(`${label}: kontrol sorusu geçersiz.`);
     for (const item of card.questions ?? []) if (!item.q || !item.a) failures.push(`${label}: cevapsız soru.`);
+    for (const [index, item] of (card.checks ?? []).entries()) {
+      if (!item.options.includes(item.answer) || new Set(item.options).size !== item.options.length || !item.explanation) failures.push(`${label} soru ${index + 1}: geçersiz.`);
+      // Çıktı tahmininde doğru seçenek, kodun tarayıcıdaki gerçek çıktısıdır.
+      if (item.code) await verifyCode(`${label} soru ${index + 1}`, item.code, item.answer);
+    }
+    if (card.task) {
+      if (card.task.tests.length < 1 || !card.task.hints?.length) failures.push(`${label}: yazma görevi eksik.`);
+      for (const test of card.task.tests) await verifyCode(`${label} görev ${test.label}`, card.task.solution, test.expectedOutput, undefined, test.stdin);
+    }
   }
 }
 
